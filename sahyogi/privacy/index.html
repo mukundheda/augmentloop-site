@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahyogi privacy policy | AugmentLoop</title>
+<meta name="description" content="What the Sahyogi phone helper reads, what it sends, and what it keeps.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --paper: #f3efe7; --ink: #1a1814; --mute: #6b6559; --rule: #d6cfc0; --accent: #c0652a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 "Inter", system-ui, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: clamp(32px, 6vw, 72px) clamp(20px, 4vw, 48px) 96px; }
+  .back { font-size: 14px; color: var(--mute); text-decoration: none; }
+  .back:hover { color: var(--accent); }
+  h1 { font-family: "Inter Tight", sans-serif; font-weight: 600; font-size: clamp(30px, 5vw, 44px); line-height: 1.15; margin: 28px 0 8px; letter-spacing: -0.01em; }
+  .updated { color: var(--mute); font-size: 15px; margin: 0 0 32px; }
+  h2 { font-family: "Inter Tight", sans-serif; font-weight: 600; font-size: 21px; margin: 40px 0 8px; padding-top: 24px; border-top: 1px solid var(--rule); }
+  p, li { margin: 0 0 12px; }
+  ul { padding-left: 22px; margin: 0 0 12px; }
+  a { color: var(--accent); }
+  footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--rule); color: var(--mute); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="/">AugmentLoop</a>
+  <h1>Sahyogi privacy policy</h1>
+  <p class="updated">Last updated: 6 December 2026</p>
+
+  <p>Sahyogi helps older people use their Android phone. When you ask it for help, it looks at what is on your screen and points to the next button to press, while you do the pressing yourself. AugmentLoop makes Sahyogi. This page explains what it reads, what it sends, and what it keeps.</p>
+
+  <h2>What Sahyogi reads on your phone</h2>
+  <p>Sahyogi is an accessibility service. While it is switched on, it can read the text and buttons on your screen. It needs this to point at the right button for you.</p>
+
+  <h2>What leaves your phone</h2>
+  <p>When you ask a question or start a task, Sahyogi sends three things to its helper server: your question, the text and buttons on your current screen, and the step you are on. Before this text is sent, the phone hides numbers:</p>
+  <ul>
+    <li>In payment apps, message apps, the lock screen and the notification shade, any run of 4 or more digits (an OTP, a phone number or an account number) is hidden.</li>
+    <li>In DigiLocker, every digit is hidden, and DigiLocker screens are never passed to the AI.</li>
+  </ul>
+  <p>Sahyogi never reads, says, stores or sends your PIN or OTP. It never presses Pay for you.</p>
+
+  <h2>Family help (only when you say yes)</h2>
+  <p>You can send a link to a son or daughter so they can help you from their phone. Each time they ask to see your screen, your phone asks you first. Only after you say yes does it send a picture of your screen about once a second, so they can point at a button for you. The picture shows whatever is on your screen at that moment, numbers included, and that includes WhatsApp chats. A banner shows while this is on, and one tap ends it.</p>
+  <p>Some screens are never sent; your family sees "paused" instead. These are payment screens, ID document apps such as DigiLocker, SMS apps, the notification shade, the lock screen, password boxes, and any screen asking for a PIN or OTP. Pictures pass through our helper server and are held in memory only while the help is on. They are never saved. A session ends by itself after 30 minutes.</p>
+
+  <h2>Your voice</h2>
+  <p>Sahyogi uses the microphone only while you are speaking a question to it. Your phone's own speech service (on most phones, Google's) turns your speech into text, and Sahyogi sends only that text. No recording reaches our server.</p>
+
+  <h2>Who else handles your data</h2>
+  <ul>
+    <li>Anthropic (Claude) reads your question and your screen text, with numbers already hidden, to work out the next step.</li>
+    <li>ElevenLabs turns Sahyogi's own replies into a spoken voice. It receives only Sahyogi's words, never your voice or your question. In a payment those words include the name and amount you confirm. The spoken audio is kept on our helper server for up to 90 days, then deleted.</li>
+    <li>The helper server runs on a computer that AugmentLoop controls.</li>
+  </ul>
+
+  <h2>What we keep</h2>
+  <p>The helper server keeps a log of each task's steps so we can fix mistakes. It records which button was pointed at and when, never the words that were said. When Sahyogi cannot do something, it writes down your question, but only if you said yes when the app first asked. You can change that answer at any time in the app. The log never holds a photo, a number or a name. We keep it for 90 days, then delete it.</p>
+  <p>We do not sell your data. We do not use it for advertising, and we do not share it with anyone beyond the services named above.</p>
+
+  <h2>Turning it off</h2>
+  <p>You can switch Sahyogi off at any time in Settings &gt; Accessibility. To have your logs deleted, write to us at the address below.</p>
+
+  <h2>Contact</h2>
+  <p>AugmentLoop, Pune, India.<br>Email: <a href="mailto:mukund@augmentloop.com">mukund@augmentloop.com</a></p>
+
+  <footer>AugmentLoop</footer>
+</main>
+</body>
+</html>
