@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="en">
+<script>document.documentElement.classList.add("js")</script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<title>No School Left Waiting</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"%3E%0A  %3Cstyle%3E.r%7Bstroke:%231a1814%7D%40media %28prefers-color-scheme:dark%29%7B.r%7Bstroke:%23f2f4ee%7D%7D%3C/style%3E%0A  %3Ccircle class="r" cx="12" cy="16" r="10" fill="none" stroke-width="2"/%3E%0A  %3Ccircle cx="20" cy="16" r="7.2" fill="none" stroke="%23c0652a" stroke-width="2"/%3E%0A%3C/svg%3E" type="image/svg+xml">
+<style>
+/* Design 5 (planner round 5 light, Glass), tokens copied from amani-walkthrough.html. */
+:root {
+  color-scheme: light;
+  --bg: #eef0f5;
+  --page-bg: radial-gradient(1100px 760px at 12% 8%, #dbe5f8 0%, rgba(219,229,248,0) 62%),
+             radial-gradient(900px 700px at 92% 92%, #f1e1ee 0%, rgba(241,225,238,0) 58%), #eef0f5;
+  --ink: #1d1d1f; --ink-2: #3a3a3c; --grey: #7c7c83; --muted: #626268;
+  --rule: rgba(0,0,0,0.08); --fill: rgba(0,0,0,0.05);
+  --accent: #007aff; --accent-deep: #0062cc; --accent-wash: #dcebff;
+  --late: #ff9500; --late-ink: #b25000;
+  --card-bg: rgba(255,255,255,0.55);
+  --card-shadow: inset 0 0 0 1px rgba(255,255,255,0.7), 0 10px 30px rgba(60,70,110,0.08);
+  --card-blur: blur(28px) saturate(1.5);
+  --pane-bg: rgba(255,255,255,0.66); --pane-shadow: 0 24px 70px rgba(60,70,110,0.14);
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", sans-serif;
+  --r-card: 24px; --r-pane: 28px;
+  --pop: cubic-bezier(0.34, 1.5, 0.64, 1);
+  /* Round 4 type scale: four sizes and two weights (400 and 600) for every word outside the drawn phone.
+     xl 40 to 64 px: the title, the pilot price, the step number. l 24 to 32 px: section titles, the promise, the pain figure.
+     m 17 px (18 px from 960 px wide): all reading text. s 15 px: labels, notes, the step time, the hint. */
+  --fs-xl: clamp(2.5rem, 4vw + 1rem, 4rem);
+  --fs-l: clamp(1.5rem, 1.5vw + 1rem, 2rem);
+  --fs-m: 1.0625rem;
+  --fs-s: 0.9375rem;
+}
+@media (min-width: 960px) { :root { --fs-m: 1.125rem; } }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+body { min-height: 100vh; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: var(--fs-m); line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+/* The soft backdrop sits on its own fixed layer, sized to the tallest the screen gets (lvh), so it never resizes or jumps when a phone's address bar hides. */
+body::before { content: ""; position: fixed; z-index: -1; left: 0; top: 0; width: 100%; height: 1000px; height: 100lvh; background: var(--page-bg); pointer-events: none; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.03em; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: var(--fs-xl); font-weight: 600; }
+h2 { font-size: var(--fs-l); font-weight: 600; line-height: 1.15; }
+p, dd { max-width: 50ch; }
+a { color: var(--accent-deep); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.label { font-size: var(--fs-s); font-weight: 600; color: var(--accent-deep); }
+.big { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 400; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.small { font-size: var(--fs-s); color: var(--muted); }
+
+/* Header. Reading order: the title, the promise, the one figure from his own story, the story, then the two ways on. */
+.hero { max-width: 1200px; margin: 0 auto; display: flow-root; }
+.top { display: flex; justify-content: space-between; gap: 12px; font-size: var(--fs-s); color: var(--muted); margin: 22px 20px 0; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+.top { align-items: center; }
+.top .for, .top .brand { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); white-space: nowrap; }
+.top .gak { width: 26px; height: 26px; flex: none; }
+@media (min-width: 960px) { .top .for, .top .brand { gap: 9px; } .top .gak { width: 30px; height: 30px; } }
+@media (max-width: 379px) { .top .for { white-space: normal; } }
+/* AugmentLoop's own mark, as on augmentloop.com: two outline rings, the small one #c0652a. */
+.top .brand { font-weight: 600; letter-spacing: -0.01em; }
+.logo-mark { width: 22px; height: 22px; flex: none; color: var(--ink); }
+header { padding: 22px 20px 0; display: grid; gap: 18px; align-content: start; }
+.promise { font-size: var(--fs-l); line-height: 1.3; color: var(--ink-2); letter-spacing: -0.015em; max-width: 26ch; }
+/* The problem, in its own section under the hero: the drawn group card beside the figure, its caption and the story. */
+.problem { display: grid; gap: 22px; }
+.pcol { display: grid; gap: 28px; align-content: center; min-width: 0; }
+.pain { display: grid; gap: 6px; }
+.pain b { font-family: var(--font-display); font-size: var(--fs-l); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); }
+.pain p { color: var(--ink-2); max-width: 40ch; }
+/* The group card: a drawn school group in the demo phone's style, where a question scrolls out of sight under newer
+   messages. The markup is the end state (question at the top, its waiting tag showing), so without the script or with
+   reduced motion it reads as a still. With the script it plays: the stack starts at the bottom and the question rises away. */
+.gcard { width: 100%; max-width: 340px; border-radius: 30px; background: #1d1d1f; padding: 7px; box-shadow: 0 18px 40px rgba(40,50,90,0.18), 0 4px 10px rgba(40,50,90,0.10); }
+.gscreen { border-radius: 24px; overflow: hidden; background: #f4f5f9; }
+.gcard .chead { border-bottom: 1px solid var(--rule); }
+.gwin { position: relative; height: 232px; overflow: hidden; }
+.gwin::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 36px; background: linear-gradient(rgba(244,245,249,0), #f4f5f9); pointer-events: none; }
+.glist { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; gap: 7px; padding: 12px 10px; }
+.glist .ticket { margin: -1px 0 2px 2px; min-height: 0; }
+.gcard.play .glist { top: auto; bottom: 0; }
+.gcard.play .g { display: none; }
+.gcard.play .g.on { display: flex; animation: gin 0.42s var(--pop) both; }
+.gcard.play .msg.g.on { display: block; }
+.gcard.play .gtag.hold { display: flex; visibility: hidden; }
+.gcard.play .gtag.hold.on { visibility: visible; }
+.gcard.play .glist.slide { transition: transform 0.42s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.gcard.play .glist.back { transition: transform 1.1s cubic-bezier(0.45, 0, 0.2, 1); }
+.gcard.play .glist.fade { opacity: 0; transition: opacity 0.5s ease-out; }
+@keyframes gin { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+.story { display: grid; gap: 14px; color: var(--ink-2); }
+.ways { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+.jump { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
+.to-pilot { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-decoration: none; }
+
+/* Demo stage: one screen tall, the phone takes whatever height is left after the step line, caption and hint, so all of it is always in view together.
+   svh (the screen with the address bar showing) never changes as the bar hides, so nothing jumps. 760px and 100vh are fallbacks for older browsers. */
+.demo { margin-top: 48px; }
+.stage { height: 760px; height: 100vh; height: 100svh; min-height: 520px; max-width: 980px; margin: 0 auto; padding: 12px 20px 14px; display: grid; grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto auto auto; gap: 10px; }
+.phone-wrap { display: grid; place-items: start center; min-height: 0; height: 100%; }
+.phone { position: relative; width: min(300px, calc(100vw - 64px)); height: 100%; max-height: 600px; border-radius: 40px; background: #1d1d1f; padding: 9px; box-shadow: 0 30px 60px rgba(40,50,90,0.22), 0 6px 14px rgba(40,50,90,0.12); transition: transform 0.18s ease-out; }
+.phone.held { transform: scale(0.985); }
+.screen { position: relative; width: 100%; height: 100%; border-radius: 32px; overflow: hidden; background: #f4f5f9; }
+.screen.frozen *, .screen.frozen *::after { animation-play-state: paused !important; }
+/* WhatsApp Status style: one thin bar per step across the top of the screen, the current one filling */
+.rail { position: absolute; z-index: 6; top: 8px; left: 14px; right: 14px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; pointer-events: none; }
+.rail span { height: 3px; border-radius: 3px; background: rgba(0,0,0,0.13); overflow: hidden; }
+.rail span i { display: block; height: 100%; background: var(--accent); border-radius: 3px; transform-origin: 0 50%; transform: scaleX(0); }
+/* The tap layer covers the whole phone: right half next, left half back, hold to pause. pan-y keeps a vertical swipe scrolling the page. */
+.tapzone { position: absolute; z-index: 8; inset: 0; border-radius: inherit; touch-action: pan-y; cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; min-height: 48px; }
+.badge { display: flex; align-items: baseline; gap: 6px; flex: none; }
+.badge .n { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-xl); line-height: 0.9; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; display: inline-block; min-width: 0.62em; }
+.badge .of { font-family: var(--font-display); font-size: var(--fs-l); font-weight: 600; letter-spacing: -0.02em; color: var(--ink-2); }
+.title { display: grid; gap: 1px; min-width: 0; flex: 1; }
+.title b { font-family: var(--font-display); font-size: var(--fs-l); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+.title span { font-size: var(--fs-s); color: var(--muted); font-variant-numeric: tabular-nums; }
+.made-up { font-size: var(--fs-s); color: var(--muted); line-height: 1.3; }
+.caption { font-size: var(--fs-m); line-height: 1.5; color: var(--ink); max-width: 46ch; text-wrap: pretty; }
+.caption.in { animation: capin 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes capin { from { opacity: 0; transform: translateY(6px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+/* The how-to note: a light inline note led by a small Status ring, a step down from the caption. No box. */
+.hint { display: flex; align-items: flex-start; gap: 8px; font-size: var(--fs-s); line-height: 1.4; color: var(--muted); text-wrap: pretty; max-width: 46ch; }
+.hint svg { flex: none; margin-top: 1px; }
+/* From 960 px wide the page uses one grid for everything: a strong left edge, the left 5 parts for labels, titles and
+   the step panel, the right 7 parts for the drawn objects and the reading text. Nothing sits in a box except the drawn
+   phones and the price card. Lines stay under about 70 characters. */
+@media (min-width: 960px) {
+  .hero { padding: 0 48px; }
+  .top { margin: 28px 0 0; }
+  header { padding: 48px 0 0; gap: 20px; }
+  header .ways { margin-top: 8px; }
+  .promise { max-width: 30ch; }
+  .jump { display: none; }
+  .to-pilot { min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--ink); color: #fff; }
+  /* The demo: step panel in the left track, phone in the right track, its left edge on the same line as every
+     section's content below. The panel sits level with the middle of the phone. */
+  .demo { margin-top: 48px; }
+  .stage { height: auto; min-height: 0; max-width: none; margin: 0; padding: 0;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 64px; row-gap: 0;
+    grid-template-rows: 1fr auto auto auto auto 1fr; grid-template-areas: ". phone" "head phone" "caption phone" "hint phone" "made phone" ". phone"; }
+  .phone-wrap { grid-area: phone; justify-items: start; height: clamp(440px, calc(100vh - 440px), 600px); }
+  .phone { width: 320px; max-height: none; }
+  .head { grid-area: head; }
+  .caption { grid-area: caption; margin-top: 20px; }
+  .hint { grid-area: hint; margin-top: 28px; }
+  .made-up { grid-area: made; margin-top: 10px; }
+  .wrap { padding: 0 48px; }
+  section.block.problem { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 64px; align-items: start; }
+  /* The card's top lines up with the figure's top, so neither floats. */
+  .problem .pcol { align-content: start; }
+}
+/* Short laptop screens (up to 880 px tall, such as 1280 by 800): tighter hero spacing, so the whole phone still fits
+   inside the first screen. */
+@media (min-width: 960px) and (max-height: 880px) {
+  .top { margin-top: 20px; }
+  header { padding-top: 24px; gap: 14px; }
+  header .ways { margin-top: 0; }
+  .demo { margin-top: 28px; }
+  .phone-wrap { height: clamp(400px, calc(100vh - 360px), 600px); }
+}
+/* From 1100 px wide the caption steps up to the section-title size, so the step reads before the phone's detail. */
+@media (min-width: 1100px) {
+  /* The promise runs on one line where it fits, so the whole phone sits inside a 900 px tall first screen. */
+  .promise { max-width: none; }
+  .caption { font-size: var(--fs-l); line-height: 1.3; letter-spacing: -0.015em; max-width: 22em; }
+}
+
+/* Inside the phone */
+.view { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.sbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px 0 26px; height: 42px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; flex: none; }
+.sbar .dots { display: flex; gap: 3px; align-items: center; }
+.sbar .dots i { width: 4px; height: 7px; border-radius: 1px; background: var(--ink); }
+.sbar .dots i:nth-child(2) { height: 9px; } .sbar .dots i:nth-child(3) { height: 11px; }
+.chead { display: flex; align-items: center; gap: 9px; padding: 8px 12px 9px; background: rgba(255,255,255,0.85); border-bottom: 1px solid var(--rule); flex: none; }
+.gav { width: 34px; height: 34px; border-radius: 50%; background: #e3e7f0; display: grid; place-items: center; font-weight: 700; font-size: 12px; color: var(--ink-2); flex: none; }
+.chead b { display: block; font-size: 13.5px; line-height: 1.2; }
+.chead .mem { display: block; font-size: 10.5px; color: var(--muted); line-height: 1.3; }
+.chat { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 7px; padding: 10px 10px 12px; overflow: hidden; }
+.day { align-self: center; font-size: 10.5px; color: var(--muted); background: rgba(255,255,255,0.8); border-radius: 8px; padding: 3px 9px; }
+.msg { position: relative; max-width: 86%; align-self: flex-start; background: #fff; border-radius: 14px 14px 14px 4px; padding: 8px 11px 8px; box-shadow: 0 1px 1px rgba(0,0,0,0.06); }
+.msg.out { align-self: flex-end; background: var(--accent-wash); border-radius: 14px 14px 4px 14px; }
+.msg .from { font-size: 10.5px; font-weight: 600; color: var(--ink-2); }
+.msg .tx { font-size: 13.5px; line-height: 1.38; overflow-wrap: anywhere; }
+.msg .tx.emoji { font-size: 30px; line-height: 1.1; }
+.msg .tm { font-size: 9.5px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.typing { align-self: flex-start; font-size: 10.5px; color: var(--muted); background: #fff; border-radius: 12px; padding: 5px 10px; }
+.typing.out { align-self: flex-end; }
+.ticket { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 2px 0 2px 2px; min-height: 26px; }
+.ticket.out { align-self: flex-end; }
+.tag { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px 0 5px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--rule), 0 2px 6px rgba(40,50,90,0.08); font-size: 11px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tag.quiet { color: var(--muted); }
+.tag.late { color: var(--late-ink); }
+.tag svg { flex: none; }
+.ear { position: absolute; z-index: 3; width: 26px; height: 26px; top: -11px; right: -11px; filter: drop-shadow(0 3px 6px rgba(0,98,204,0.3)); }
+.scan { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.scan::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -40%; background: linear-gradient(90deg, rgba(0,122,255,0), rgba(0,122,255,0.22), rgba(0,122,255,0)); animation: scan 0.9s ease-in-out 2; }
+@keyframes scan { to { left: 100%; } }
+.chat-input { flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 12px 18px; background: rgba(255,255,255,0.85); border-top: 1px solid var(--rule); }
+.chat-input span { flex: 1; height: 30px; border-radius: 15px; background: #fff; box-shadow: inset 0 0 0 1px var(--rule); font-size: 11px; color: var(--muted); display: flex; align-items: center; padding: 0 12px; }
+
+/* Lock screen */
+.lock { background: linear-gradient(165deg, #dbe5f8 0%, #eef0f5 48%, #f1e1ee 100%); }
+.who-phone { text-align: center; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 4px; }
+.ltime { text-align: center; font-family: var(--font-display); font-weight: 200; font-size: 64px; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin-top: 10px; }
+.ldate { text-align: center; font-size: 13px; font-weight: 500; color: var(--ink-2); margin-top: 4px; }
+.notes { display: grid; gap: 8px; padding: 22px 10px 0; }
+.note { position: relative; display: grid; grid-template-columns: 30px 1fr; gap: 9px; background: rgba(255,255,255,0.78); border-radius: 18px; padding: 10px 12px 11px 10px; box-shadow: 0 10px 26px rgba(40,50,90,0.14); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+.note .nh { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); }
+.note b { display: block; font-size: 13px; line-height: 1.25; margin-top: 1px; }
+.note p { font-size: 12.5px; line-height: 1.35; color: var(--ink-2); margin-top: 2px; }
+.note.alert b { color: var(--late-ink); }
+.tap { position: absolute; width: 44px; height: 44px; border-radius: 50%; background: rgba(0,122,255,0.25); left: 50%; top: 50%; margin: -22px 0 0 -22px; animation: tap 0.7s ease-out forwards; }
+@keyframes tap { from { transform: scale(0.2); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
+
+/* Summary card */
+.sumcard { align-self: flex-start; width: 92%; background: #fff; border-radius: 16px 16px 16px 4px; padding: 10px 12px 8px; box-shadow: 0 1px 1px rgba(0,0,0,0.06); display: grid; gap: 0; }
+.sumcard .sh { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; padding-bottom: 7px; border-bottom: 1px solid var(--rule); }
+.sline { display: grid; grid-template-columns: 76px 1fr; gap: 8px; font-size: 11.5px; line-height: 1.35; padding: 6px 0; border-bottom: 1px solid var(--rule); }
+.sline:last-child { border-bottom: 0; }
+.sline dt { color: var(--muted); }
+.sline dd { font-weight: 500; font-variant-numeric: tabular-nums; }
+.sline svg { vertical-align: -2px; margin-right: 3px; }
+
+/* Motion: things flick in with a small overshoot and blur, they never plainly fade */
+.fl { animation: flick 0.62s var(--pop) both; }
+.drop { animation: drop 0.7s var(--pop) both; }
+.slide { animation: slidein 0.55s var(--pop) both; }
+.face-drop { animation: facedrop 0.75s var(--pop) both; }
+.go-left { animation: goleft 0.45s cubic-bezier(0.5, 0, 0.75, 0) both; }
+.from-right { animation: fromright 0.6s var(--pop) both; }
+.shake { animation: shake 0.5s ease-in-out; }
+.bump { animation: bump 0.5s var(--pop); }
+@keyframes flick { 0% { opacity: 0; transform: translateY(-16px) rotate(-5deg) scale(0.9); filter: blur(5px); } 35% { opacity: 1; filter: blur(1px); } 100% { opacity: 1; transform: none; filter: none; } }
+@keyframes drop { 0% { opacity: 0; transform: translateY(-90px) rotate(-3deg) scale(0.94); filter: blur(6px); } 30% { opacity: 1; } 100% { opacity: 1; transform: none; filter: none; } }
+@keyframes slidein { 0% { opacity: 0; transform: translateX(-26px) rotate(-4deg); filter: blur(4px); } 40% { opacity: 1; } 100% { opacity: 1; transform: none; filter: none; } }
+@keyframes facedrop { 0% { opacity: 0; transform: translateY(-60px) scale(0.6) rotate(-12deg); filter: blur(4px); } 30% { opacity: 1; } 100% { opacity: 1; transform: none; filter: none; } }
+@keyframes goleft { to { transform: translateX(-105%); filter: blur(3px); } }
+@keyframes fromright { 0% { transform: translateX(105%); filter: blur(3px); } 100% { transform: none; filter: none; } }
+@keyframes shake { 20% { transform: rotate(-10deg); } 45% { transform: rotate(8deg); } 70% { transform: rotate(-4deg); } }
+@keyframes bump { 0% { transform: scale(0.6); filter: blur(3px); } 100% { transform: none; filter: none; } }
+
+/* Sections. On a phone each one stacks: label, title, content. From 960 px wide, the label and title sit in the
+   left track and the content in the right, so every section lines up on the same two columns. Sections break by
+   space and their label, never a rule or a box: wide space between sections, tight space inside a group. */
+section.block { margin-top: 96px; display: grid; gap: 24px; }
+.bhead { display: grid; gap: 10px; align-content: start; }
+.bbody { display: grid; gap: 24px; align-content: start; min-width: 0; }
+.bhead p { color: var(--ink-2); }
+@media (min-width: 960px) {
+  section.block { margin-top: 152px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 64px; }
+  section.block.problem { margin-top: 136px; }
+  /* The section title stays beside long content while it scrolls. */
+  .bhead { position: sticky; top: 40px; }
+}
+
+/* How it works */
+.flow-pane { padding-top: 4px; }
+/* The flow is real text beside drawn icons, so its words stay readable at phone size instead of shrinking with a drawing. */
+.flow { list-style: none; position: relative; display: grid; gap: 22px; max-width: 520px; }
+.flow::before { content: ""; position: absolute; left: 27px; top: 28px; bottom: 28px; width: 2px; background: #b8bcc6; transform-origin: 50% 0; transform: scaleY(0); }
+.flow li { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: center; }
+.flow li + li .fic::before { content: ""; position: absolute; left: 22px; top: -13px; width: 12px; height: 8px; background: #b8bcc6; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.fic { position: relative; display: block; width: 56px; height: 56px; }
+.fic svg { display: block; }
+.ftx { display: grid; gap: 2px; }
+.ftx b { font-size: var(--fs-m); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; text-wrap: balance; }
+.ftx span { font-size: var(--fs-s); color: var(--muted); line-height: 1.35; text-wrap: pretty; }
+/* The note lines up with the step words, not the icons. */
+.fnote { margin: 26px 0 0 70px; max-width: 450px; font-size: var(--fs-s); color: var(--muted); }
+.flow-pane .fnode { opacity: 0; }
+.flow-pane.on .fnode { animation: flick 0.6s var(--pop) both; animation-delay: calc(var(--i) * 0.28s); }
+.flow-pane.on .flow::before { transform: scaleY(1); transition: transform 1.9s ease-in-out 0.2s; }
+
+/* What you get: open items grouped by space. Each is an icon, a name in the one bold of the list, and a plain line
+   under it. Two columns once the right track is wide enough, so the list uses the width instead of a tall stack. */
+.stack { list-style: none; display: grid; gap: 28px 40px; }
+.stack li { display: grid; grid-template-columns: 30px 1fr; gap: 14px; align-items: start; }
+.stack li b { display: block; font-weight: 600; line-height: 1.35; }
+.stack li span span { display: block; color: var(--ink-2); margin-top: 4px; text-wrap: pretty; }
+.stack svg { margin-top: 1px; }
+@media (min-width: 720px) {
+  /* Two columns: the icon sits above the name, so each column keeps one clean left edge and a wider line. */
+  .stack { grid-template-columns: 1fr 1fr; gap: 40px 48px; }
+  .stack li { grid-template-columns: 1fr; gap: 12px; align-content: start; }
+}
+
+/* Pilot and price. The price is the one big thing; the guarantee is the one bold line inside the card. */
+.pilot { background: var(--ink); color: #fff; border-radius: var(--r-card); padding: 26px 24px 24px; display: grid; gap: 12px; box-shadow: 0 24px 60px rgba(30,30,40,0.22); }
+.pilot .lab { font-size: var(--fs-s); color: #c9c9ce; }
+.pilot p { color: #ececf0; }
+.pilot .guarantee { padding-top: 14px; margin-top: 4px; border-top: 1px solid rgba(255,255,255,0.18); font-weight: 600; color: #fff; }
+/* After your yes: three moments in order, set as an open row (a column on phones), grouped by space. */
+.after { list-style: none; display: grid; gap: 18px; }
+.after li { display: grid; grid-template-columns: 128px 1fr; gap: 14px; align-content: start; }
+.after li > span:first-child { font-size: var(--fs-s); font-weight: 600; color: var(--accent-deep); padding-top: 2px; }
+.after-h { font-size: var(--fs-s); font-weight: 600; color: var(--muted); margin-top: 24px; }
+@media (min-width: 720px) {
+  .after { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .after li { grid-template-columns: 1fr; gap: 6px; align-content: start; }
+}
+
+/* Questions */
+.qa { display: grid; gap: 0; }
+.qa { gap: 30px; }
+.qa div { display: grid; gap: 6px; }
+.qa dt { font-weight: 600; }
+.qa dd { color: var(--ink-2); }
+
+/* Later */
+.later-list { list-style: none; display: grid; gap: 8px; color: var(--ink-2); }
+.later-list li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; }
+.later-list li::before { content: ""; width: 7px; height: 7px; margin-top: 0.62em; border-radius: 50%; background: #b8bcc6; }
+
+/* The call: the end of the page, the one blue button */
+.call { margin-top: 96px; padding: 0 0 72px; display: grid; gap: 18px; }
+.call .bbody { gap: 12px; }
+.cta { display: flex; justify-content: center; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; max-width: 420px; }
+@media (min-width: 960px) {
+  .call { margin-top: 152px; padding-bottom: 120px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 64px; }
+  .cta { justify-self: start; }
+}
+
+/* Short phones (an iPhone SE is 375 by 667): a smaller lock-screen clock and badge leave room for the notes */
+@media (max-height: 740px) and (max-width: 899px) {
+  .stage { gap: 9px; padding-top: 10px; padding-bottom: 12px; }
+  .head { min-height: 42px; }
+  .ltime { font-size: 46px; margin-top: 4px; }
+  .notes { padding-top: 12px; }
+  .chead { padding-top: 5px; padding-bottom: 6px; }
+  .chat-input { padding-bottom: 12px; }
+  .sline { padding: 4px 0; }
+}
+/* Each section rises in once as it scrolls into view. Only with the script running (the js class), so without it everything simply shows. */
+.js .rv { opacity: 0; transform: translateY(18px); filter: blur(3px); }
+.js .rv.in { opacity: 1; transform: none; filter: none; transition: opacity 0.5s ease-out, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.5s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .fl, .drop, .slide, .face-drop, .from-right, .bump, .shake, .caption.in, .flow-pane.on .fnode { animation: none !important; }
+  .js .rv, .js .rv.in { opacity: 1; transform: none; filter: none; transition: none; }
+  .phone, .phone.held { transform: none; transition: none; }
+  .go-left { animation: none; display: none; }
+  .scan::after, .tap { display: none; }
+  .flow-pane .fnode { opacity: 1; }
+  .flow-pane .flow::before { transform: none; transition: none; }
+  .gcard.play .g.on { animation: none; }
+}
+/* The Mockup tab (30 Nov). Two tabs under the top line: the plan (everything above) and the app mockup, which is its
+   own page in a frame so its styles and timers stay apart from this one. The frame is a laptop window from 760 px,
+   and the app's own phone layout below that. */
+.top { display: grid; grid-template-columns: auto auto; justify-content: space-between; row-gap: 14px; }
+.tabs { grid-column: 1 / -1; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(0,0,0,0.06); }
+.tabs[hidden] { display: none; }
+#plan-head[hidden], #demo[hidden], #plan-main[hidden] { display: none !important; }
+.tabs button { flex: 1; font: inherit; font-size: var(--fs-s); font-weight: 600; color: var(--ink-2); background: none; border: 0; min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 0 0 0.5px rgba(0,0,0,0.05); }
+.mock { padding: 26px 20px 72px; display: grid; gap: 20px; }
+.mock[hidden] { display: none; }
+.mhead { display: grid; gap: 10px; align-content: start; }
+.mhead p { color: var(--ink-2); max-width: 46ch; }
+.mopen { justify-self: start; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-weight: 600; color: var(--accent-deep); text-decoration: none; }
+.mopen svg { width: 15px; height: 15px; flex: none; }
+.mopen:hover { text-decoration: underline; text-underline-offset: 3px; }
+.mwin { border-radius: 22px; overflow: hidden; background: oklch(0.105 0.008 210); box-shadow: 0 0 0 1px oklch(0.2 0.02 210 / 0.5), 0 24px 70px oklch(0.2 0.02 210 / 0.28); }
+.mbar { display: none; }
+.mwin iframe { display: block; width: 100%; height: clamp(520px, calc(100svh - 150px), 760px); border: 0; background: oklch(0.125 0.008 210); color-scheme: dark; }
+.mhint { font-size: var(--fs-s); color: var(--muted); max-width: 60ch; }
+.mhint .wide { display: none; }
+.mock.wide .mhint .wide { display: inline; }
+.mock.wide .mhint .narrow { display: none; }
+.mfoot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 4px; }
+.mfoot .cta { flex: 1 1 260px; }
+.to-plan { font: inherit; font-weight: 600; color: var(--accent-deep); background: none; border: 0; padding: 0; min-height: 48px; cursor: pointer; }
+@media (min-width: 760px) {
+  .mwin { border-radius: 14px; }
+  .mbar { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-bottom: 1px solid oklch(1 0 0 / 0.08); font-size: 0.8125rem; font-weight: 600; color: oklch(0.71 0.015 200); }
+  .mbar i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+  .mbar i:nth-child(2) { background: #febc2e; }
+  .mbar i:nth-child(3) { background: #28c840; }
+  .mbar span { flex: 1; text-align: center; margin-right: 52px; }
+  .mwin iframe { height: clamp(520px, calc(100vh - 250px), 780px); }
+  .mfoot .cta { flex: none; padding: 0 32px; }
+}
+@media (min-width: 960px) {
+  .top { position: relative; display: flex; }
+  .tabs { position: absolute; left: 50%; top: -6px; transform: translateX(-50%); }
+  .tabs button { flex: none; min-height: 34px; padding: 0 20px; }
+  .mock { padding: 36px 0 120px; gap: 24px; }
+  .mhead { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 64px; align-items: end; }
+  .mhead .label, .mhead h2 { grid-column: 1; }
+  .mhead p { grid-column: 2; grid-row: 1 / span 2; align-self: end; }
+  .mhead .mopen { grid-column: 2; grid-row: 3; margin-top: -6px; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="top"><span class="for"><img class="gak" src="data:image/png;base64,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" alt="Go Alpha Kids" width="30" height="30">For Gaurav, Go Alpha Kids</span><span class="brand"><svg class="logo-mark" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="16" r="7.2" fill="none" stroke="#c0652a" stroke-width="2"/></svg><span translate="no">AugmentLoop</span></span><div class="tabs" role="tablist" aria-label="What to look at" hidden><button type="button" role="tab" id="tab-plan" aria-controls="plan-head demo plan-main" aria-selected="true">The plan</button><button type="button" role="tab" id="tab-mockup" aria-controls="mockup" aria-selected="false" tabindex="-1">The mockup</button></div></div>
+  <header id="plan-head">
+    <span class="label">A plan for your school groups</span>
+    <h1>No School Left Waiting</h1>
+    <p class="promise">No school leaves Go Alpha Kids over an unanswered message again.</p>
+    <div class="ways"><a class="jump" href="#demo">Watch it work</a><a class="to-pilot" href="#pilot-start">See the two week pilot</a></div>
+  </header>
+
+<section class="demo" id="demo" data-track-section="demo" aria-label="A demo of two days in your school groups">
+  <div class="stage" id="stage">
+    <div class="phone-wrap"><div class="phone" id="phone"><div class="screen" id="screen"><div class="rail" id="rail" aria-hidden="true"></div></div><div class="tapzone" id="tapzone" tabindex="0" role="group" aria-roledescription="demo" aria-label="Demo in eight steps. It plays by itself. Tap the right side or press the right arrow for the next step, tap the left side or press the left arrow to go back, hold or press space to pause."></div></div></div>
+    <div class="head">
+      <div class="badge" aria-hidden="true"><span class="n" id="stepn">1</span><span class="of">of 8</span></div>
+      <div class="title"><b id="stept">A school writes</b><span id="when">Thursday 9:01 am</span></div>
+    </div>
+    <p class="caption" id="caption" aria-live="polite"></p>
+    <p class="hint"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="#007aff" stroke-width="2.2" stroke-dasharray="10.6 2" stroke-linecap="round" transform="rotate(-80 10 10)"/><circle cx="10" cy="10" r="2.6" fill="#007aff"/></svg><span>It works like a WhatsApp Status: tap to skip ahead or go back, and hold to pause.</span></p>
+    <span class="made-up">Made-up schools and people</span>
+  </div>
+</section>
+<section class="mock" id="mockup" role="tabpanel" aria-labelledby="tab-mockup" data-track-section="mockup" hidden>
+  <div class="mhead">
+    <span class="label">Mockup</span>
+    <h2>How we would build it for you</h2>
+    <p>We made this mockup to show how the app would work: every school waiting on your team, on one screen. Every school and person in it is made up.</p>
+    <a class="mopen" id="mopen" href="/go-alpha/mockup/" target="_blank" rel="noopener">Open the mockup full screen<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3.5h3.5V7M12.5 3.5 7 9"/></svg></a>
+  </div>
+  <div class="mwin">
+    <div class="mbar" aria-hidden="true"><i></i><i></i><i></i><span>Go Alpha pilot</span></div>
+    <iframe id="mframe" title="Mockup of the Go Alpha pilot app, with made-up schools" data-src="/go-alpha/mockup/"></iframe>
+  </div>
+  <p class="mhint"><span class="narrow">Tap a school to read its messages, and switch the view at the top: List, Table, Board or By owner. The tabs at the bottom move between screens.</span><span class="wide">Click a school to read its messages, and switch the view at the top right: List, Table, Board or By owner. The menu on the left moves between Waiting, Team, Summary and Ask.</span></p>
+  <div class="mfoot">
+    <a class="cta" href="https://calendly.com/mukund-augmentloop/30min" data-track-click="book">Book a call with Mukund</a>
+    <button type="button" class="to-plan" id="toplan">Back to the plan</button>
+  </div>
+</section>
+</div>
+
+<main class="wrap" id="plan-main">
+  <section class="block problem" id="problem" data-track-section="problem" aria-label="What happens in your groups today">
+    <div class="gcard" id="gcard" role="img" aria-label="A made-up school group. A school asks for the kit delivery date, newer messages pile up on top, and the question scrolls out of sight. It has been waiting 14 days.">
+        <div class="gscreen" aria-hidden="true">
+          <div class="chead"><div class="gav">LP</div><div><b>Lotus Pond Preschool</b><span class="mem">5 people</span></div></div>
+          <div class="gwin"><div class="glist" id="glist">
+            <div class="day">3 November</div>
+            <div class="msg gq"><div class="from">Ms Rekha</div><div class="tx">Can someone confirm the kit delivery date?</div><div class="tm">10:12</div></div>
+            <div class="ticket g gtag"><span class="tag quiet"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#9a9aa0" stroke-width="2.6"/><path d="M12 7.5 v5 l3 2" fill="none" stroke="#6e6e73" stroke-width="2.2" stroke-linecap="round"/></svg>Waiting 14 days</span></div>
+            <div class="msg g"><div class="from">Coach Arjun</div><div class="tx">Session done for today. The kids loved the relay race.</div><div class="tm">11:40</div></div>
+            <div class="day g">6 November</div>
+            <div class="msg g"><div class="from">Ms Shalini</div><div class="tx">The sports day photos are up on our notice board.</div><div class="tm">9:05</div></div>
+            <div class="day g">11 November</div>
+            <div class="msg g"><div class="from">Coach Arjun</div><div class="tx">Next week's session moves to Thursday.</div><div class="tm">4:30</div></div>
+            <div class="day g">Today</div>
+            <div class="msg g"><div class="from">Ms Shalini</div><div class="tx">Thank you, Coach Arjun.</div><div class="tm">8:52</div></div>
+          </div></div>
+        </div>
+      </div>
+    <div class="pcol">
+      <div class="pain">
+        <b>10 to 15 days</b>
+        <p>One school's message waited this long for a reply, and then the school left.</p>
+      </div>
+      <div class="story">
+        <p>A couple more schools have left the same way. A school asks something in its group, newer messages pile up on top, and the question scrolls out of sight. With about 150 groups and two or three people replying, it slips through quietly, which is why you've started answering some yourself.</p>
+        <p>With this in place, every school message that needs a reply gets an owner and a clock. Your team keeps replying from their own phones, exactly as they do now, and you hear about any message that waits more than a day.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block rv" aria-labelledby="how" data-track-section="how">
+    <div class="bhead">
+      <span class="label">How it works</span>
+      <h2 id="how">One listening number in each group does the remembering</h2>
+      <p>The listening number is ours, and you only add it to each school group. Your team changes nothing: they reply from their own phones, in the same groups.</p>
+    </div>
+    <div class="bbody">
+      <div class="flow-pane" id="flow">
+      <ol class="flow" aria-label="How it works, in six steps">
+        <li class="fnode" style="--i:0"><span class="fic"><svg width="56" height="56" viewBox="16 38 56 56" aria-hidden="true"><circle cx="44" cy="66" r="27" fill="#fff" stroke="rgba(0,0,0,0.08)"/><path d="M31 56 h26 a4 4 0 0 1 4 4 v13 a4 4 0 0 1 -4 4 h-15 l-8 7 v-7 h-3 a4 4 0 0 1 -4 -4 v-13 a4 4 0 0 1 4 -4 z" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="ftx"><b>A school writes in its group</b><span>The same WhatsApp group as today</span></span></li>
+        <li class="fnode" style="--i:1"><span class="fic"><svg width="56" height="56" viewBox="16 126 56 56" aria-hidden="true"><circle cx="44" cy="154" r="28" fill="#007aff"/><circle cx="36" cy="154" r="3.2" fill="#fff"/><path d="M43 145 a12 12 0 0 1 0 18 M50 139 a20 20 0 0 1 0 30" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="ftx"><b>The listening number reads it</b><span>It never sends a message in the group</span></span></li>
+        <li class="fnode" style="--i:2"><span class="fic"><svg width="56" height="56" viewBox="16 214 56 56" aria-hidden="true"><circle cx="44" cy="242" r="27" fill="#fff" stroke="rgba(0,0,0,0.08)"/><circle cx="44" cy="242" r="13" fill="none" stroke="rgba(0,0,0,0.1)" stroke-width="4"/><path d="M44 229 a13 13 0 0 1 12.4 9" fill="none" stroke="#007aff" stroke-width="4" stroke-linecap="round"/></svg></span><span class="ftx"><b>An owner and a clock</b><span>The school's point of contact gets it</span></span></li>
+        <li class="fnode" style="--i:3"><span class="fic"><svg width="56" height="56" viewBox="16 302 56 56" aria-hidden="true"><circle cx="44" cy="330" r="27" fill="#fff" stroke="rgba(0,0,0,0.08)"/><path d="M34 337 h20 l-3 -4 v-7 a7 7 0 0 0 -14 0 v7 z M41 340 a3 3 0 0 0 6 0" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="ftx"><b>If it waits, a nudge</b><span>The owner gets a reminder on WhatsApp</span></span></li>
+        <li class="fnode" style="--i:4"><span class="fic"><svg width="56" height="56" viewBox="16 390 56 56" aria-hidden="true"><circle cx="44" cy="418" r="27" fill="#fff" stroke="rgba(0,0,0,0.08)"/><circle cx="44" cy="418" r="13" fill="none" stroke="#ff9500" stroke-width="4"/><path d="M44 410 v9 l5 3" fill="none" stroke="#b25000" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="ftx"><b>Past a day, an alert to you</b><span>You see the school and its owner</span></span></li>
+        <li class="fnode" style="--i:5"><span class="fic"><svg width="56" height="56" viewBox="16 478 56 56" aria-hidden="true"><circle cx="44" cy="506" r="27" fill="#fff" stroke="rgba(0,0,0,0.08)"/><path d="M33 507 l7 7 l15 -15" fill="none" stroke="#007aff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ftx"><b>A reply in the group closes it</b><span>Its reply time goes into your summary</span></span></li>
+      </ol>
+      <p class="fnote fnode" style="--i:6">A thumbs up or a thank you is left alone</p>
+    </div>
+    </div>
+  </section>
+
+  <section class="block rv" aria-labelledby="get" data-track-section="get">
+    <div class="bhead">
+      <span class="label">What you get</span>
+      <h2 id="get">Everything you need to see every school</h2>
+    </div>
+    <div class="bbody">
+      <ul class="stack">
+        <li><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="10" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="3.5"/><path d="M15 5 a10 10 0 0 1 9.5 7" fill="none" stroke="#007aff" stroke-width="3.5" stroke-linecap="round"/></svg><span><b>An owner and a clock</b><span>On every message that needs a reply.</span></span></li>
+        <li><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="6" y="4" width="18" height="22" rx="4" fill="none" stroke="#1d1d1f" stroke-width="2"/><path d="M10 11 h10 M10 15 h10 M10 19 h6" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/></svg><span><b>Your daily WhatsApp summary</b><span>What is open, the oldest message, and each person's reply time.</span></span></li>
+        <li><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M6 24 V16 M12 24 V9 M18 24 V13 M24 24 V6" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round"/></svg><span><b>Reply times for each team member</b><span>So you can see who answers fast and who needs support.</span></span></li>
+        <li><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="6" width="22" height="18" rx="4" fill="none" stroke="#1d1d1f" stroke-width="2"/><path d="M4 16 h6 l2 3 h6 l2 -3 h6" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linejoin="round"/></svg><span><b>One inbox for every school group</b><span>With the messages still waiting for a reply on top.</span></span></li>
+        <li><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M6 8 h18 M6 15 h18 M6 22 h18" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="22" r="3" fill="#007aff"/></svg><span><b>A school list that replaces the Excel sheet</b><span>With last contact, open issues, and the schools that have gone quiet.</span></span></li>
+        <li class="bonus"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M8 4 h10 l6 6 v14 a2 2 0 0 1 -2 2 h-14 a2 2 0 0 1 -2 -2 v-18 a2 2 0 0 1 2 -2 z" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linejoin="round"/><path d="M11 15 h8 M11 19 h5" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="8" r="3" fill="#007aff"/></svg><span><b>Bonus: a ready note for each school group</b><span>Your team posts it to tell the school who the new member is and why.</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block rv" aria-labelledby="pilot" id="pilot-start" data-track-section="pilot">
+    <div class="bhead">
+      <span class="label">Start small</span>
+      <h2 id="pilot">A two week pilot on 20 school groups</h2>
+      <p>On our call, we'll go through the full build and what it costs to run.</p>
+    </div>
+    <div class="bbody">
+      <div class="pilot">
+        <div class="lab">The pilot</div>
+        <div class="big">Rs 25,000</div>
+        <p>It counts toward the build if you go ahead. If you stop after the pilot, you owe nothing more.</p>
+        <p>At the end of the two weeks you see how many school messages went unanswered in your own groups, and for how long.</p>
+        <p class="guarantee">If our system misses a school message that needed a reply, you pay nothing for the pilot.</p>
+        <p>A late reply from your team does not count as a miss. Your pilot numbers list both: every message the system flagged, and how long your team took to reply.</p>
+      </div>
+      <p class="after-h">After your yes</p>
+      <ol class="after">
+        <li><span>Within a week</span><span>The listening number is live in your 20 school groups.</span></li>
+        <li><span>The next morning</span><span>Your first daily summary arrives on WhatsApp.</span></li>
+        <li><span>After two weeks</span><span>Your pilot numbers: each message that needed a reply and how long it waited.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block rv" aria-labelledby="ask" data-track-section="ask">
+    <div class="bhead">
+      <span class="label">Before the call</span>
+      <h2 id="ask">Questions you may have</h2>
+    </div>
+    <div class="bbody">
+      <dl class="qa">
+        <div><dt>Does my team have to do anything new?</dt><dd>No. They reply from their own phones, in the same groups. You choose the 20 school groups for the pilot and add the listening number to each one, and we set up the rest.</dd></div>
+        <div><dt>Whose number is it, and who sees the messages?</dt><dd>It is AugmentLoop's number, and we run it. It reads messages only in the groups you add it to. Only the system and the AugmentLoop team running it see them.</dd></div>
+        <div><dt>Will the schools see it?</dt><dd>It shows up as one more member of the group. It never sends a message there, so the group reads exactly as it does today.</dd></div>
+        <div><dt>What if WhatsApp blocks the number?</dt><dd>Your groups and your team carry on exactly as they do today. Only the counting stops.</dd></div>
+        <div><dt>What happens if I stop?</dt><dd>The number leaves your groups and we delete your messages from our side.</dd></div>
+        <div><dt>What if someone is on leave?</dt><dd>We agree on the call who covers for them. We also agree whether the clock runs at night or on a Sunday.</dd></div>
+        <div><dt>What about phone calls?</dt><dd>This first part covers the messages in your school groups. Following up on missed calls comes later, when you want it.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block rv" aria-labelledby="later" data-track-section="later">
+    <div class="bhead">
+      <span class="label">Later</span>
+      <h2 id="later">More, when you want it</h2>
+    </div>
+    <div class="bbody">
+      <p>Alongside the pilot we apply for WhatsApp's green tick, the Official Business Account. Once it is approved, schools can move onto official groups where AI answers the common questions right in the group, when you choose. Until then nothing changes for the schools or for your team.</p>
+      <ul class="later-list">
+        <li>AI answers to your common questions</li>
+        <li>A set way to handle custom requests</li>
+        <li>Follow up on missed calls</li>
+        <li>One dashboard for the whole business</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="call rv" aria-labelledby="callh" data-track-section="call">
+    <div class="bhead">
+      <h2 id="callh">Let's go through it on a call</h2>
+    </div>
+    <div class="bbody">
+      <p>Pick a time that suits you and we will walk through the plan and your questions together.</p>
+      <a class="cta" href="https://calendly.com/mukund-augmentloop/30min" data-track-click="book">Book a call with Mukund</a>
+      <p class="small">A 30 minute call with Mukund Heda, AugmentLoop.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+/* At most one animation plays in view. The demo phone and the group card each report how much of them is on screen;
+   of those far enough in (half the phone, 40 percent of the card), the one showing more of itself plays and the other
+   waits. The demo pauses where it is; the card falls back to its still end state. */
+window.oneAnim = { r: { demo: 0, card: 0 }, owner: null, subs: [],
+  set(name, ratio) { this.r[name] = ratio;
+    const c = [["demo", this.r.demo >= 0.5], ["card", this.r.card >= 0.4]].filter((x) => x[1]).map((x) => x[0]);
+    const o = c.length ? c.sort((a, b) => this.r[b] - this.r[a])[0] : null;
+    if (o !== this.owner) { this.owner = o; this.subs.forEach((f) => f(o)); } },
+  on(f) { this.subs.push(f); } };
+const STEPS21 = Array.from({ length: 21 }, (_, i) => i / 20);
+</script>
+<script>
+/* The group card loop. The question arrives, newer messages push it up and out of sight, then the view scrolls back
+   to it and its waiting tag shows. Runs only while the card is in view. Reduced motion keeps the still end state. */
+(() => {
+  const card = document.getElementById("gcard"), list = document.getElementById("glist");
+  if (!card || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const win = list.parentElement, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const steps = [...list.children].filter((e) => !e.classList.contains("gtag"));
+  const qIdx = steps.findIndex((e) => e.classList.contains("gq"));
+  let run = 0, inView = false;
+  const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  async function reveal(els, my) {
+    const before = list.offsetHeight;
+    els.forEach((e) => e.classList.add("on"));
+    const h = list.offsetHeight - before;
+    list.classList.remove("slide"); list.style.transform = `translateY(${h}px)`;
+    await frame(); if (my !== run) return;
+    list.classList.add("slide"); list.style.transform = "translateY(0)";
+  }
+  function reset() {
+    card.classList.add("play"); list.className = "glist"; list.style.transform = "";
+    list.querySelectorAll(".g").forEach((e) => e.classList.remove("on", "hold"));
+  }
+  async function loop(my) {
+    while (my === run) {
+      reset();
+      await wait(500); if (my !== run) return;
+      await reveal(steps.slice(0, qIdx + 1), my); await wait(1500); if (my !== run) return;
+      for (let i = qIdx + 1; i < steps.length; i++) {
+        const grp = steps[i].classList.contains("day") ? [steps[i], steps[++i]] : [steps[i]];
+        await reveal(grp.filter(Boolean), my); await wait(1300); if (my !== run) return;
+      }
+      await wait(700); if (my !== run) return;
+      // Scroll back up to the question, the way you would hunt for it.
+      list.querySelector(".gtag").classList.add("hold");
+      list.classList.remove("slide"); list.classList.add("back");
+      list.style.transform = `translateY(${list.offsetHeight - win.clientHeight}px)`;
+      await wait(1200); if (my !== run) return;
+      list.querySelector(".gtag").classList.add("on");
+      await wait(3800); if (my !== run) return;
+      list.classList.add("fade"); await wait(550);
+    }
+  }
+  function start() { run++; loop(run); }
+  function stop() { run++; card.classList.remove("play"); list.className = "glist"; list.style.transform = ""; }
+  oneAnim.on((o) => { const v = o === "card"; if (v && !inView && !document.hidden) start(); if (!v && inView) stop(); inView = v; });
+  new IntersectionObserver((es) => es.forEach((e) => oneAnim.set("card", e.intersectionRatio)), { threshold: STEPS21 }).observe(card);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else if (inView) start(); });
+})();
+</script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const screen = $("screen");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Drawn marks. The listening number's icon is the one recurring character: it acts in every step. */
+  const EAR = (s = 26) => `<svg width="${s}" height="${s}" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#007aff"/><circle cx="8.6" cy="13" r="1.9" fill="#fff"/><path d="M12.6 8.6 a6.2 6.2 0 0 1 0 8.8 M16.4 5.6 a10.4 10.4 0 0 1 0 14.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+  const CHECK = (c = "#007aff", s = 14) => `<svg width="${s}" height="${s}" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.4l2.9 2.9 6.1-6.6" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const HAIR = { Priya: "M5 13 C5 4 23 4 23 13 C21 9 17 7.5 14 7.5 C11 7.5 7 9 5 13 Z M5 13 C4.5 17 5 21 6.5 23 L6.5 14 Z M23 13 C23.5 17 23 21 21.5 23 L21.5 14 Z",
+    Rohan: "M6 12 C6 5 22 5 22 12 C20 9.5 17 9 14 9 C11 9 8 9.5 6 12 Z", Gaurav: "M6.5 11.5 C7 6 21 6 21.5 11.5 C19 10 16 10 14 10 C12 10 9 10 6.5 11.5 Z" };
+  const FACE = (who, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#e3e7f0"/><circle cx="14" cy="15" r="8.5" fill="#fff" stroke="#3a3a3c" stroke-width="1.2"/><path d="${HAIR[who]}" fill="#3a3a3c"/><circle cx="11" cy="15" r="1.1" fill="#1d1d1f"/><circle cx="17" cy="15" r="1.1" fill="#1d1d1f"/><path d="M11 18.6 q3 2.2 6 0" fill="none" stroke="#1d1d1f" stroke-width="1.1" stroke-linecap="round"/></svg>`;
+  const C = 2 * Math.PI * 9;
+  const RING = (f, late) => `<svg class="ring" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="rgba(0,0,0,0.1)" stroke-width="3.4"/><circle class="arc" cx="12" cy="12" r="9" fill="none" stroke="${late ? "#ff9500" : "#007aff"}" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C * (1 - f)).toFixed(2)}" transform="rotate(-90 12 12)"/></svg>`;
+  const BELL = `<svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 10 h9 l-1.4 -1.8 v-3.2 a3.1 3.1 0 0 0 -6.2 0 v3.2 z M5.8 11.6 a1.2 1.2 0 0 0 2.4 0" fill="none" stroke="#3a3a3c" stroke-width="1.3" stroke-linejoin="round"/></svg>`;
+
+  /* Time: minutes from Thursday 0:00 */
+  const D = 1440;
+  const dur = (m) => { m = Math.max(0, Math.round(m)); const h = Math.floor(m / 60), r = m % 60; return h ? `${h} h ${r} min` : `${r} min`; };
+  const hm = (m) => { const t = ((Math.floor(m) % D) + D) % D; let h = Math.floor(t / 60); const mm = String(t % 60).padStart(2, "0"); const ap = h >= 12 ? "pm" : "am"; h = h % 12 || 12; return { short: `${h}:${mm}`, long: `${h}:${mm} ${ap}` }; };
+  const dayName = (m) => ["Thursday", "Friday", "Saturday"][Math.min(2, Math.floor(m / D))];
+  const KAVITA = 9 * 60 + 2, ANAND = 9 * 60 + 9, NUDGE = 10 * 60 + 32, PRIYA = 10 * 60 + 41;
+  const JAMUN = 9 * 60 + 31, ALERT = D + 9 * 60 + 31, ROHAN = D + 9 * 60 + 40, SUMMARY = 2 * D + 8 * 60;
+  let now = 9 * 60 + 1;
+  function setNow(m) {
+    now = m; $("when").textContent = `${dayName(m)} ${hm(m).long}`;
+    screen.querySelectorAll("[data-sbar]").forEach((e) => (e.textContent = hm(m).short));
+    screen.querySelectorAll("[data-ltime]").forEach((e) => (e.textContent = hm(m).short));
+    screen.querySelectorAll("[data-lday]").forEach((e) => (e.textContent = dayName(m)));
+  }
+
+  /* Building blocks inside the phone */
+  const sbar = () => `<div class="sbar"><span data-sbar>${hm(now).short}</span><span class="dots"><i></i><i></i><i></i></span></div>`;
+  const chatView = (name, init, members, inner) => `<div class="view">${sbar()}<div class="chead"><div class="gav">${init}</div><div><b>${name}</b><span class="mem">${members}</span></div><span style="margin-left:auto;display:flex">${EAR(22)}</span></div><div class="chat" data-chat>${inner}</div><div class="chat-input"><span>Message</span></div></div>`;
+  const msg = (from, text, t, opts = {}) => `<div class="msg${opts.out ? " out" : ""}${opts.cls ? " " + opts.cls : ""}"${opts.id ? ` id="${opts.id}"` : ""}>${opts.out ? "" : `<div class="from">${from}</div>`}<div class="tx${opts.emoji ? " emoji" : ""}">${text}</div><div class="tm">${hm(t).short}</div></div>`;
+  const TAM_MEMBERS = "5 people and the listening number";
+  const KIT_MEMBERS = "5 people and the listening number";
+  const tamOld = `<div class="day">Thursday</div>` + msg("Priya", "Great session today, see you Friday.", 8 * 60 + 15, { out: true });
+  const kavita = (cls = "") => msg("Ms Kavita", "Can the coach come at 10:30 instead of 10 on Friday? We have an assembly at 10.", KAVITA, { id: "kav", cls });
+  const ticket = (inner, id = "tk") => `<div class="ticket" id="${id}">${inner}</div>`;
+  const tagNeeds = (cls = "") => `<span class="tag ${cls}" id="t-needs">${EAR(16)}Needs a reply</span>`;
+  const tagOwner = (cls = "") => `<span class="tag ${cls}" id="t-owner">${FACE("Priya", 18)}Owner: Priya</span>`;
+  const tagClock = (f, late, text, cls = "") => `<span class="tag ${late ? "late" : ""} ${cls}" id="t-clock">${RING(f, late)}<span data-wait>${text}</span></span>`;
+  const lockView = (who, inner) => `<div class="view lock">${sbar()}<div class="who-phone">${who}</div><div class="ltime" data-ltime>${hm(now).short}</div><div class="ldate" data-lday>${dayName(now)}</div><div class="notes" data-notes>${inner}</div></div>`;
+  const note = (head, title, body, opts = {}) => `<div class="note${opts.alert ? " alert" : ""}${opts.cls ? " " + opts.cls : ""}"${opts.id ? ` id="${opts.id}"` : ""}>${opts.icon || EAR(30)}<div><div class="nh"><span style="display:flex;align-items:center;gap:4px">${EAR(12)}WhatsApp</span><span>${head}</span></div><b>${title}</b><p>${body}</p></div></div>`;
+
+  function show(html, slide) {
+    const old = [...screen.querySelectorAll(".view")];
+    screen.insertAdjacentHTML("beforeend", html);
+    const nv = screen.lastElementChild;
+    if (slide && !reduce) { nv.classList.add("from-right"); old.forEach((o) => { o.classList.add("go-left"); setTimeout(() => o.remove(), 460); }); }
+    else old.forEach((o) => o.remove());
+    return nv;
+  }
+  const chat = () => screen.querySelector(".view:last-child [data-chat]");
+  const add = (parent, html) => { parent.insertAdjacentHTML("beforeend", html); return parent.lastElementChild; };
+  const flick = (el, cls = "fl") => { if (el && !reduce) el.classList.add(cls); return el; };
+  /* A rolling clock is tied to the step's own clock, so it stops when the demo pauses. */
+  function roll(from, to, ms, each) {
+    if (reduce) { setNow(to); each && each(to); return; }
+    anims.push({ t0: beatT, ms, from, to, each });
+  }
+  function setClock(m, lateAt) {
+    const el = screen.querySelector("#t-clock"); if (!el) return;
+    const waited = m - KAVITA, f = Math.min(1, waited / 90), late = waited >= lateAt;
+    el.querySelector("[data-wait]").textContent = `Waiting ${dur(waited)}`;
+    const arc = el.querySelector(".arc"); arc.setAttribute("stroke-dashoffset", (C * (1 - f)).toFixed(2)); arc.setAttribute("stroke", late ? "#ff9500" : "#007aff");
+    el.classList.toggle("late", late);
+  }
+
+  /* The eight steps. setup() draws the start of a step from nothing, beats play on top of it.
+     A beat is [time in ms, what happens, words of new text it puts on the phone, ms it keeps moving]. */
+  const NOTE_ICON = (svg) => `<span style="display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08)">${svg}</span>`;
+  const STEPS = [
+    { title: "A school writes", cap: "Ms Kavita asks a question in Tamarind Tree Preschool's group, the same group your team already uses.",
+      setup() { setNow(KAVITA - 1); show(chatView("Tamarind Tree Preschool", "TT", TAM_MEMBERS, tamOld)); },
+      beats: [[600, () => flick(add(chat(), `<div class="typing" id="typ">Ms Kavita is typing</div>`))],
+              [1900, () => { screen.querySelector("#typ")?.remove(); setNow(KAVITA); flick(add(chat(), kavita())); }, 18]] },
+    { title: "It reads the message", cap: "The listening number reads every message. A real question is marked as needing a reply. A thumbs up is left alone.",
+      setup() { setNow(KAVITA); show(chatView("Tamarind Tree Preschool", "TT", TAM_MEMBERS, tamOld + kavita())); },
+      beats: [[300, () => { const k = screen.querySelector("#kav"); flick(add(k, `<span class="ear">${EAR(26)}</span>`), "drop"); if (!reduce) add(k, `<span class="scan"></span>`); }, 0, 1800],
+              [2000, () => flick(add(chat(), ticket(tagNeeds())), "slide"), 3],
+              /* The phone moves to the second group only once the caption and the first tag have had time to be read. */
+              [6900, () => { setNow(ANAND - 1); show(chatView("Little Kites Playschool", "LK", KIT_MEMBERS, `<div class="day">Thursday</div>` + msg("Neha", "Sharing next month's sports calendar.", 8 * 60 + 40, { out: true })), true); }, 5],
+              [7900, () => { setNow(ANAND); flick(add(chat(), msg("Mr Anand", "\u{1F44D}", ANAND, { id: "anand", emoji: true }))); }],
+              [9000, () => { const a = screen.querySelector("#anand"); flick(add(a, `<span class="ear">${EAR(26)}</span>`), "drop"); flick(add(chat(), ticket(`<span class="tag quiet">${EAR(16)}No reply needed</span>`, "tk2")), "slide"); }, 3]] },
+    { title: "An owner and a clock", cap: "The question goes to Priya, the school's point of contact, and a clock starts counting.",
+      setup() { setNow(ANAND); show(chatView("Tamarind Tree Preschool", "TT", TAM_MEMBERS, tamOld + kavita() + ticket(tagNeeds()))); },
+      beats: [[500, () => flick(add(screen.querySelector("#tk"), tagOwner()), "face-drop"), 2],
+              [1800, () => { flick(add(screen.querySelector("#tk"), tagClock(0, false, `Waiting ${dur(now - KAVITA)}`)), "bump"); }, 3],
+              [2400, () => roll(now, KAVITA + 14, 2400, (m) => setClock(m, 90)), 0, 2400]] },
+    { title: "Time passes", cap: "An hour and a half later the question is still waiting, so its clock turns orange.",
+      setup() { setNow(KAVITA + 14); show(chatView("Tamarind Tree Preschool", "TT", TAM_MEMBERS, tamOld + kavita() + ticket(tagNeeds() + tagOwner() + tagClock(14 / 90, false, `Waiting ${dur(14)}`)))); },
+      beats: [[300, () => roll(now, NUDGE, 3400, (m) => setClock(m, 90)), 0, 3400],
+              [3800, () => { const r = screen.querySelector("#t-clock .ring"); flick(r, "shake"); }, 3]] },
+    { title: "A nudge", cap: "Priya gets a nudge on her phone, before the school has to ask twice.",
+      setup() { setNow(NUDGE); show(lockView("Priya's phone", "")); },
+      beats: [[500, () => flick(add(screen.querySelector("[data-notes]"), note("now", "Nudge: Tamarind Tree Preschool", `Waiting ${dur(NUDGE - KAVITA)} for a reply about Friday's timing. Ms Kavita asked at 9:02.`, { id: "nudge" })), "drop"), 20],
+              /* She taps it once the nudge has been read; the next step opens the group. */
+              [9000, () => { const n = screen.querySelector("#nudge"); if (n && !reduce) add(n, `<span class="tap"></span>`); }, 0, 700]] },
+    { title: "A reply closes it", cap: "Priya replies in the group from her own phone, as she does today. The question closes with its reply time.",
+      setup() { setNow(NUDGE + 1); show(chatView("Tamarind Tree Preschool", "TT", TAM_MEMBERS, tamOld + kavita() + ticket(tagNeeds() + tagOwner() + tagClock(1, true, `Waiting ${dur(NUDGE + 1 - KAVITA)}`)))); },
+      beats: [[500, () => flick(add(chat(), `<div class="typing out" id="typ">Priya is typing</div>`))],
+              [1400, () => roll(now, PRIYA, 900, (m) => setClock(m, 90)), 0, 900],
+              [2400, () => { screen.querySelector("#typ")?.remove(); flick(add(chat(), msg("Priya", "Yes, Coach Sameer will come at 10:30 on Friday.", PRIYA, { out: true }))); }, 9],
+              [3800, () => { const tk = screen.querySelector("#tk"); tk.innerHTML = `<span class="tag" id="t-done">${CHECK("#007aff", 14)}Replied in ${dur(PRIYA - KAVITA)}</span>` + tagOwner(); flick(tk.firstElementChild, "bump"); add(screen.querySelector("#kav"), `<span class="ear">${EAR(26)}</span>`); }, 6]] },
+    { title: "An alert past a day", cap: "Rohan misses a question about an invoice. Once it has waited a full day you get an alert, then you see it close when he replies.",
+      setup() { setNow(PRIYA); show(lockView("Gaurav's phone", "")); },
+      beats: [[300, () => roll(now, ALERT, 2400), 0, 2400],
+              [2900, () => flick(add(screen.querySelector("[data-notes]"), note("now", "Over a day: Jamun Garden Kids", `Ms Rhea asked about the November invoice on Thursday at 9:31 am. Owner: Rohan. Still no reply.`, { alert: true, id: "alert", icon: NOTE_ICON(RING(1, true)) })), "drop"), 22],
+              /* The reply lands once the alert has been read. */
+              [9500, () => { setNow(ROHAN); flick(add(screen.querySelector("[data-notes]"), note("now", "Closed: Jamun Garden Kids", `Rohan replied at 9:40 am. Reply time ${dur(ROHAN - JAMUN)}.`, { icon: NOTE_ICON(CHECK("#007aff", 18)) })), "drop"); }, 14]] },
+    { title: "Your morning summary", cap: "Next morning your summary arrives on WhatsApp: what is open, each person's reply time, and the schools that have gone quiet.",
+      setup() { setNow(SUMMARY); show(chatView("Your daily summary", EAR(34), "Every morning at 8:00 am", `<div class="day">Saturday</div>`)); screen.querySelector(".chead .gav").style.background = "none"; },
+      beats: [[500, () => flick(add(chat(), `<div class="sumcard" id="sum"><div class="sh">${EAR(18)}Good morning Gaurav. Your week so far.</div></div>`)), 7],
+              ...[["Open now", `${CHECK("#007aff", 12)}None`, 3], ["Needed a reply", "2 of 3 messages, both answered", 9], ["Reply times", `Priya ${dur(PRIYA - KAVITA)}<br>Rohan ${dur(ROHAN - JAMUN)}`, 12], ["Over a day", "1, Jamun Garden Kids, you were alerted", 10], ["Gone quiet", "Mango Grove Preschool, no message in 26 days", 10]]
+                .map(([k, v, w], i) => [1500 + i * 1000, () => flick(add(screen.querySelector("#sum"), `<dl class="sline"><dt>${k}</dt><dd>${v}</dd></dl>`), "slide"), w])] },
+  ];
+
+  /* How long each step stays: long enough to read its caption and then every line it puts on the phone.
+     A reader is modelled at 3.5 words a second (210 a minute, a little under the 238 a minute adults read plain
+     non-fiction silently, Brysbaert 2019, because this is a small screen). The caption is read first, then each
+     new line from the moment it lands. Then the step holds 1.2 s, and the last step holds 2 s more before the loop. */
+  const WPS = 3.5, TAIL = 1200, END_HOLD = 2000;
+  const words = (t) => t.trim().split(/\s+/).length;
+  const LEN = STEPS.map((s, i) => {
+    let read = (words(s.cap) / WPS) * 1000, busy = 0;
+    for (const [t, , w = 0, moving = 700] of s.beats) { busy = Math.max(busy, t + moving); if (w) read = Math.max(read, t) + (w / WPS) * 1000; }
+    return Math.round(Math.max(read, busy) + TAIL + (i === STEPS.length - 1 ? END_HOLD : 0));
+  });
+
+  /* Player: a step clock that only runs while the demo is in view, the tab is showing and no finger is holding it. */
+  const N = STEPS.length, rail = $("rail"), phone = $("phone"), tz = $("tapzone");
+  rail.innerHTML = STEPS.map(() => "<span><i></i></span>").join("");
+  const fills = [...rail.querySelectorAll("i")];
+  let idx = 0, elapsed = 0, nextBeat = 0, beatT = 0, anims = [], raf = 0, last = null;
+  let started = false, inView = false, held = false, keyPaused = false, loops = 0;
+  const running = () => started && inView && !held && !keyPaused && !document.hidden;
+
+  function enter(n) {
+    if (n >= N) loops++;
+    idx = ((n % N) + N) % N; elapsed = 0; nextBeat = 0; anims = [];
+    const s = STEPS[idx];
+    s.setup();
+    $("stepn").textContent = idx + 1; flick($("stepn"), "bump"); setTimeout(() => $("stepn").classList.remove("bump"), 600);
+    $("stept").textContent = s.title;
+    const cap = $("caption"); cap.textContent = s.cap;
+    if (!reduce) { cap.classList.remove("in"); void cap.offsetWidth; cap.classList.add("in"); }
+    fills.forEach((f, i) => (f.style.transform = `scaleX(${i < idx ? 1 : 0})`));
+    fire(); render();
+  }
+  function fire() {
+    const b = STEPS[idx].beats;
+    while (nextBeat < b.length && b[nextBeat][0] <= elapsed) { beatT = b[nextBeat][0]; b[nextBeat][1](); nextBeat++; }
+  }
+  function render() {
+    anims = anims.filter((a) => {
+      const k = Math.min(1, Math.max(0, (elapsed - a.t0) / a.ms)), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, m = a.from + (a.to - a.from) * e;
+      setNow(m); a.each && a.each(m); return k < 1;
+    });
+    fills[idx].style.transform = `scaleX(${Math.min(1, elapsed / LEN[idx]).toFixed(4)})`;
+  }
+  function tick(ts) {
+    raf = 0; if (!running()) return;
+    elapsed += last === null ? 0 : Math.min(ts - last, 100); last = ts;
+    fire(); render();
+    if (elapsed >= LEN[idx]) enter(idx + 1);
+    raf = requestAnimationFrame(tick);
+  }
+  function sync() {
+    const r = running();
+    screen.classList.toggle("frozen", !r);
+    if (r && !raf) { last = null; raf = requestAnimationFrame(tick); }
+    if (!r && raf) { cancelAnimationFrame(raf); raf = 0; }
+  }
+  const skip = (d) => { started = true; enter(idx + d < 0 ? 0 : idx + d); sync(); };
+
+  /* Touch, the WhatsApp Status way: a finger down pauses at once. Lifted soon and without moving, it was a tap:
+     the right half goes on, the left half goes back. Held longer, lifting just resumes. A swipe that turns into a
+     page scroll cancels the pointer, so scrolling past the phone never skips a step. */
+  let down = null, heldLook = 0;
+  tz.addEventListener("pointerdown", (e) => {
+    if (!e.isPrimary || e.button > 0) return;
+    down = { x: e.clientX, y: e.clientY, t: performance.now(), moved: false };
+    held = true; sync();
+    heldLook = setTimeout(() => phone.classList.add("held"), 220);
+  });
+  tz.addEventListener("pointermove", (e) => { if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 12) down.moved = true; });
+  const lift = (e, cancelled) => {
+    if (!down) return;
+    clearTimeout(heldLook); phone.classList.remove("held");
+    const tap = !cancelled && !down.moved && performance.now() - down.t < 300, r = tz.getBoundingClientRect();
+    down = null; held = false;
+    if (tap) skip(e.clientX - r.left < r.width / 2 ? -1 : 1); else sync();
+  };
+  tz.addEventListener("pointerup", (e) => lift(e, false));
+  tz.addEventListener("pointercancel", (e) => lift(e, true));
+  tz.addEventListener("contextmenu", (e) => e.preventDefault());
+  tz.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); skip(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); skip(-1); }
+    else if (e.key === " " || e.key === "Enter") { e.preventDefault(); started = true; keyPaused = !keyPaused; sync(); }
+  });
+  document.addEventListener("visibilitychange", sync);
+
+  /* The caption keeps the height of the longest one at this width, so the phone never changes size between steps. */
+  let capW = 0;
+  function sizeCaption() {
+    const cap = $("caption"); if (innerWidth === capW) return; capW = innerWidth;
+    const keep = cap.textContent; cap.style.minHeight = "0";
+    let h = 0; for (const s of STEPS) { cap.textContent = s.cap; h = Math.max(h, cap.offsetHeight); }
+    cap.textContent = keep; cap.style.minHeight = h + "px";
+  }
+  addEventListener("resize", sizeCaption);
+  window.demoResize = () => { capW = 0; sizeCaption(); };  /* the Mockup tab calls this when the plan shows again */
+
+  /* First paint: step 1's start. It plays by itself once most of the phone is in view, pauses when it leaves,
+     and loops for good. Sections rise in once each. */
+  enter(0); sizeCaption();
+  if ("IntersectionObserver" in window) {
+    oneAnim.on((o) => { inView = o === "demo"; if (inView && !started) { started = true; enter(0); } sync(); });
+    new IntersectionObserver((es) => es.forEach((e) => oneAnim.set("demo", e.intersectionRatio)), { threshold: STEPS21 }).observe(phone);
+    new IntersectionObserver((es, obs) => { if (es.some((e) => e.isIntersecting)) { $("flow").classList.add("on"); obs.disconnect(); } }, { threshold: 0.3 }).observe($("flow"));
+    const rv = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); rv.unobserve(e.target); } }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    document.querySelectorAll(".rv").forEach((el) => rv.observe(el));
+  } else { $("flow").classList.add("on"); document.querySelectorAll(".rv").forEach((el) => el.classList.add("in")); started = inView = true; sync(); }
+  window.demo = { steps: N, lengths: LEN, get step() { return idx; }, get elapsed() { return elapsed; }, get playing() { return running(); }, get loops() { return loops; } };
+})();
+</script>
+<script>
+/* The two tabs. #mockup in the address opens the mockup; any other link on the page brings the plan back. The app
+   frame loads the first time the mockup opens. Runs after the demo script, so the demo has measured itself first. */
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const tabs = document.querySelector(".tabs"), bP = $("tab-plan"), bM = $("tab-mockup"), mock = $("mockup"), frame = $("mframe");
+  const plan = [$("plan-head"), $("demo"), $("plan-main")];
+  if (!tabs || !mock || !frame) return;
+  tabs.hidden = false;
+  let cur = null;
+  const fit = () => mock.classList.toggle("wide", frame.clientWidth >= 760);
+  function show(which, opts = {}) {
+    const m = which === "mockup";
+    if (m !== cur) {
+      cur = m;
+      bP.setAttribute("aria-selected", String(!m)); bM.setAttribute("aria-selected", String(m));
+      bP.tabIndex = m ? -1 : 0; bM.tabIndex = m ? 0 : -1;
+      plan.forEach((e) => { e.hidden = m; });
+      mock.hidden = !m;
+      if (m && !frame.getAttribute("src")) frame.src = frame.dataset.src;
+      if (m) fit(); else if (window.demoResize) window.demoResize();
+    }
+    if (opts.hash) history.replaceState(null, "", location.pathname + location.search + (m ? "#mockup" : ""));
+    if (opts.focus) (m ? bM : bP).focus();
+    if (opts.top && tabs.getBoundingClientRect().top < 0) tabs.scrollIntoView();
+  }
+  bP.addEventListener("click", () => show("plan", { hash: true, top: true }));
+  bM.addEventListener("click", () => show("mockup", { hash: true, top: true }));
+  $("toplan").addEventListener("click", () => { show("plan", { hash: true }); scrollTo(0, 0); bP.focus(); });
+  tabs.addEventListener("keydown", (e) => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    e.preventDefault();
+    show(e.key === "ArrowRight" || e.key === "End" ? "mockup" : "plan", { hash: true, focus: true });
+  });
+  addEventListener("hashchange", () => show(location.hash === "#mockup" ? "mockup" : "plan"));
+  addEventListener("resize", () => { if (cur) fit(); });
+  frame.addEventListener("load", fit);
+  /* The full screen link opens the same app in a new tab and carries the visit link (?t=), so time there counts too. */
+  const t = new URLSearchParams(location.search).get("t");
+  if (t && /^[a-z0-9]{12}$/.test(t) && $("mopen")) $("mopen").href = "/go-alpha/mockup/?t=" + t;
+  /* Time in the tab counts as "mockup". Clicking into the app moves focus into the frame, which the tracker reads as
+     the page losing focus, and the frame's clicks and scrolls never reach this page. So input inside the frame, while
+     this window still has focus, is passed on as this page's focus (at most once a second). */
+  let lastIn = 0;
+  const relay = () => {
+    const now = Date.now();
+    if (now - lastIn < 1000 || mock.hidden || !document.hasFocus()) return;
+    lastIn = now; dispatchEvent(new Event("focus"));
+  };
+  frame.addEventListener("load", () => {
+    try { for (const ev of ["pointerdown", "pointermove", "keydown", "touchstart", "wheel", "scroll"]) frame.contentWindow.addEventListener(ev, relay, { passive: true, capture: true }); } catch {}
+  });
+  show(location.hash === "#mockup" ? "mockup" : "plan");
+})();
+</script>
+<script src="/go-alpha/track.js" defer></script>
+</body>
+</html>

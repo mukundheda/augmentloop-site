@@ -1,1823 +1,684 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>AugmentLoop - AI Automation for Agencies</title>
-<meta name="description" content="AugmentLoop builds production AI automation for agencies. Content, CRM, outbound, and document workflows that run without manual work.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AugmentLoop: the AI team inside your business</title>
+<meta name="description" content="AugmentLoop is the AI team inside your business. We run the work that moves your numbers, own the result, and know your business better every month.">
 <link rel="canonical" href="https://augmentloop.com/">
-
-<!-- Open Graph -->
-<meta property="og:title" content="AugmentLoop - AI Automation for Agencies">
-<meta property="og:description" content="We build, test, and maintain production automation for agencies. Content, CRM, outbound, documents.">
-<meta property="og:url" content="https://augmentloop.com">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://augmentloop.com/og-image.png">
+<meta property="og:site_name" content="AugmentLoop">
+<meta property="og:url" content="https://augmentloop.com/">
+<meta property="og:title" content="AugmentLoop: the AI team inside your business">
+<meta property="og:description" content="We run the work that moves your numbers, own the result, and know your business better every month.">
+<meta property="og:image" content="https://augmentloop.com/og.jpg?v=20261104">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AugmentLoop: the AI team inside your business. The AugmentLoop two-ring mark above the name.">
 <meta name="twitter:card" content="summary_large_image">
-
-<!-- Favicon -->
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.remove('no-js')</script>
-<style>
-  :root {
-    --paper: #f3efe7;
-    --paper-2: #ebe6db;
-    --ink: #1a1814;
-    --ink-2: #3a362e;
-    --mute: #6b6559;
-    --rule: #d6cfc0;
-    --rule-2: #c6bfae;
-    --accent: #c0652a;
-    --accent: oklch(0.68 0.19 42);
-    --accent-ink: #2a1405;
-    --maxw: 1280px;
-    --pad: clamp(20px, 4vw, 48px);
-  }
-
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: "Inter", system-ui, sans-serif;
-    font-size: 17px;
-    line-height: 1.55;
-    font-feature-settings: "ss01", "cv11";
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-
-  a { color: inherit; text-decoration: none; }
-
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background-image: radial-gradient(rgba(0,0,0,0.02) 1px, transparent 1px);
-    background-size: 3px 3px;
-    pointer-events: none;
-    z-index: 0;
-    mix-blend-mode: multiply;
-  }
-
-  .wrap {
-    max-width: var(--maxw);
-    margin: 0 auto;
-    padding-inline: var(--pad);
-    position: relative;
-    z-index: 1;
-  }
-
-  /* ---------- Scroll reveal ---------- */
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .no-js .reveal {
-    opacity: 1;
-    transform: none;
-  }
-
-  /* ---------- Focus visible ---------- */
-  [tabindex="0"]:focus-visible,
-  .btn:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-
-  /* ---------- Nav ---------- */
-  .nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 50;
-    transition: background 220ms ease, border-color 220ms ease, backdrop-filter 220ms ease;
-    border-bottom: 1px solid var(--rule);
-  }
-  .nav.scrolled {
-    background: rgba(243, 239, 231, 0.72);
-    backdrop-filter: saturate(140%) blur(14px);
-    -webkit-backdrop-filter: saturate(140%) blur(14px);
-    border-bottom-color: var(--rule);
-  }
-  .nav-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 68px;
-  }
-  .logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: "Inter Tight", sans-serif;
-    font-weight: 600;
-    font-size: 17px;
-    letter-spacing: -0.01em;
-  }
-  .logo-mark {
-    width: 18px; height: 18px;
-    position: relative;
-    display: inline-block;
-  }
-  .logo-mark::before, .logo-mark::after {
-    content:"";
-    position:absolute;
-    inset: 0;
-    border: 1.6px solid var(--ink);
-    border-radius: 50%;
-  }
-  .logo-mark::after {
-    transform: translateX(7px) scale(0.72);
-    border-color: var(--accent);
-  }
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-  }
-  .nav-links a.link {
-    font-size: 14.5px;
-    color: var(--ink-2);
-    transition: color 160ms;
-  }
-  .nav-links a.link:hover { color: var(--ink); }
-  .nav-links a.link::before {
-    content: "";
-    display: inline-block;
-    width: 6px; height: 6px;
-    background: var(--rule-2);
-    border-radius: 50%;
-    margin-right: 8px;
-    transform: translateY(-2px);
-    transition: background 160ms;
-  }
-  .nav-links a.link:hover::before { background: var(--accent); }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 16px 10px 18px;
-    background: var(--ink);
-    color: var(--paper);
-    border-radius: 999px;
-    font-size: 14.5px;
-    font-weight: 500;
-    letter-spacing: -0.005em;
-    border: 1px solid var(--ink);
-    transition: transform 160ms ease, background 160ms ease, color 160ms ease;
-    cursor: pointer;
-  }
-  .btn:hover {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-ink);
-    transform: translateY(-1px);
-  }
-  .btn .arrow {
-    width: 16px; height: 16px;
-    display: inline-flex; align-items: center; justify-content: center;
-    transition: transform 220ms ease;
-  }
-  .btn:hover .arrow { transform: translateX(3px); }
-  .btn svg { width: 14px; height: 14px; }
-
-  .btn-lg {
-    padding: 14px 20px 14px 24px;
-    font-size: 15.5px;
-  }
-
-  @media (max-width: 640px) {
-    .nav-links .link { display: none; }
-  }
-
-  /* ---------- Shared ---------- */
-  .mono {
-    font-family: "JetBrains Mono", ui-monospace, monospace;
-    font-size: 11.5px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--mute);
-    font-weight: 500;
-  }
-  .mono .dot {
-    display: inline-block;
-    width: 5px; height: 5px;
-    background: var(--accent);
-    border-radius: 50%;
-    margin-right: 8px;
-    transform: translateY(-2px);
-  }
-  h1, h2, h3 {
-    font-family: "Inter Tight", sans-serif;
-    font-weight: 500;
-    letter-spacing: -0.025em;
-    color: var(--ink);
-    margin: 0;
-  }
-  h1 { font-size: clamp(40px, 6.4vw, 84px); line-height: 0.98; letter-spacing: -0.035em; }
-  h2 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.03; letter-spacing: -0.03em; }
-  h3 { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; }
-
-  /* ---------- Hero ---------- */
-  .hero {
-    padding-top: 148px;
-    padding-bottom: 200px;
-    position: relative;
-    overflow: visible;
-  }
-  .hero .wrap { position: relative; }
-
-  .hero-glyph {
-    position: absolute;
-    right: -40px;
-    top: 80px;
-    width: min(720px, 62vw);
-    height: min(720px, 62vw);
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.9;
-  }
-  .hero-glyph svg { width: 100%; height: 100%; display: block; overflow: hidden; }
-  .hero-glyph .ring, .hero-glyph .ring-accent { fill: none; }
-  .hero-glyph .ring { stroke: var(--rule-2); stroke-width: 1; }
-  .hero-glyph .ring-accent { stroke: var(--accent); stroke-width: 1.25; opacity: 0.85; }
-  .hero-glyph .tick { stroke: var(--rule-2); stroke-width: 1; }
-  .hero-glyph .tick-accent { stroke: var(--accent); stroke-width: 1.25; }
-  .hero-glyph .cross { stroke: var(--mute); stroke-width: 1; opacity: 0.4; }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-glyph .spin { transform-origin: 50% 50%; animation: heroSpin 80s linear infinite; }
-    .hero-glyph .spin-rev { transform-origin: 50% 50%; animation: heroSpin 120s linear infinite reverse; }
-  }
-  @keyframes heroSpin { to { transform: rotate(360deg); } }
-
-  .hero h1 {
-    max-width: 15ch;
-    position: relative;
-    z-index: 1;
-    font-size: clamp(44px, 8.2vw, 112px);
-    letter-spacing: -0.04em;
-    line-height: 0.95;
-  }
-  .hero h1 .accent {
-    font-style: italic;
-    font-weight: 400;
-    color: oklch(0.62 0.19 42);
-    position: relative;
-  }
-  .hero-foot {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 56px;
-    align-items: end;
-    margin-top: 56px;
-    position: relative;
-    z-index: 1;
-  }
-  .hero-sub {
-    font-size: clamp(16.5px, 1.35vw, 18.5px);
-    line-height: 1.55;
-    color: var(--ink-2);
-    max-width: 52ch;
-    margin: 0;
-  }
-  .hero-cta { justify-self: start; }
-  @media (max-width: 760px) {
-    .hero { padding-top: 120px; padding-bottom: 96px; overflow: hidden; }
-    .hero-foot { grid-template-columns: 1fr; gap: 28px; margin-top: 32px; }
-    .hero-glyph { right: 0; top: 40%; width: 90vw; height: 90vw; opacity: 0.6; overflow: hidden; }
-  }
-
-  /* ---------- Stats ---------- */
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-  }
-  .stat {
-    padding: 56px 28px 52px 0;
-    border-left: 1px solid var(--rule);
-    padding-left: 28px;
-    position: relative;
-  }
-  .stat:first-child { border-left: 0; padding-left: 0; }
-  .stat-num {
-    font-family: "Inter Tight", sans-serif;
-    font-size: clamp(44px, 5vw, 64px);
-    font-weight: 500;
-    letter-spacing: -0.035em;
-    line-height: 1;
-    color: var(--ink);
-  }
-  .stat-num .unit {
-    font-size: 0.48em;
-    color: var(--mute);
-    letter-spacing: 0;
-    font-weight: 400;
-    margin-left: 2px;
-  }
-  .stat-label {
-    margin-top: 14px;
-    font-size: 14px;
-    color: var(--ink-2);
-    line-height: 1.4;
-    max-width: 22ch;
-  }
-  @media (max-width: 900px) {
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .stat { padding: 36px 20px; }
-    .stat:nth-child(3) { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
-    .stat:nth-child(3), .stat:nth-child(4) { border-top: 1px solid var(--rule); }
-  }
-  @media (max-width: 520px) {
-    .stat { padding: 24px 16px; }
-    .stat:first-child, .stat:nth-child(3) { padding-left: 12px; }
-    .stat-num { font-size: 36px; }
-  }
-
-  /* ---------- Section header ---------- */
-  .section { padding: 120px 0; }
-  .section-head {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 48px;
-    align-items: baseline;
-    padding-bottom: 56px;
-    border-bottom: none;
-    margin-bottom: 0;
-  }
-  .section-head .mono { padding-top: 8px; }
-  .section-head h2 { max-width: 20ch; }
-  @media (max-width: 760px) {
-    .section { padding: 72px 0; }
-    .section-head { grid-template-columns: 1fr; gap: 18px; padding-bottom: 32px; margin-bottom: 40px; }
-  }
-
-  /* ---------- Accordion case studies ---------- */
-  .accordion-item {
-    border-top: 1px solid var(--rule);
-  }
-  .accordion-item:last-child {
-    border-bottom: 1px solid var(--rule);
-  }
-  .accordion-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 32px 0;
-    cursor: pointer;
-    user-select: none;
-    transition: padding 200ms ease;
-  }
-  .accordion-header:hover .accordion-client { color: var(--accent); }
-  .accordion-left {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-  }
-  .accordion-client {
-    font-family: "Inter Tight", sans-serif;
-    font-weight: 500;
-    font-size: clamp(22px, 2.6vw, 32px);
-    letter-spacing: -0.02em;
-    transition: color 160ms;
-  }
-  .accordion-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 10.5px;
-    color: var(--accent-ink);
-    background: #f0e1d2;
-    background: color-mix(in oklab, var(--accent) 18%, var(--paper));
-    padding: 4px 9px;
-    border-radius: 4px;
-    letter-spacing: 0.03em;
-  }
-  .accordion-tag .pulse {
-    width: 6px; height: 6px;
-    background: var(--accent);
-    border-radius: 50%;
-    position: relative;
-  }
-  .accordion-tag .pulse::before {
-    content: "";
-    position: absolute;
-    inset: -3px;
-    border: 1px solid var(--accent);
-    border-radius: 50%;
-    opacity: 0.5;
-    animation: pulse 2.2s ease-out infinite;
-  }
-  @keyframes pulse {
-    0% { transform: scale(0.6); opacity: 0.6; }
-    100% { transform: scale(1.6); opacity: 0; }
-  }
-  .accordion-right {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-shrink: 0;
-  }
-  .accordion-preview {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    transition: opacity 300ms ease;
-  }
-  .accordion-item.open .accordion-preview {
-    opacity: 0;
-    pointer-events: none;
-  }
-  .preview-metric {
-    text-align: right;
-  }
-  .preview-metric .pm-value {
-    font-family: "Inter Tight", sans-serif;
-    font-size: 18px;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    line-height: 1.2;
-  }
-  .preview-metric .pm-value .dollar {
-    color: var(--accent);
-  }
-  .preview-metric .pm-label {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 10px;
-    color: var(--mute);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-top: 2px;
-  }
-  .preview-divider {
-    width: 1px;
-    height: 28px;
-    background: var(--rule);
-    flex-shrink: 0;
-  }
-  @media (max-width: 760px) {
-    .accordion-header {
-      flex-wrap: wrap;
-      position: relative;
-      padding-right: 56px;
-    }
-    .accordion-chevron {
-      position: absolute;
-      top: 24px;
-      right: 0;
-    }
-    .accordion-right {
-      flex: 1 1 100%;
-      margin-top: 8px;
-    }
-    .accordion-preview {
-      gap: 16px;
-    }
-    .preview-metric { text-align: left; }
-    .preview-divider { height: 24px; }
-    .pm-value { font-size: 16px; }
-  }
-
-  .accordion-chevron {
-    width: 44px; height: 44px;
-    display: flex; align-items: center; justify-content: center;
-    border-radius: 50%;
-    border: 1px solid var(--rule-2);
-    transition: transform 300ms ease, background 160ms ease, border-color 160ms ease;
-    flex-shrink: 0;
-  }
-  .accordion-header:hover .accordion-chevron {
-    border-color: var(--accent);
-  }
-  .accordion-item.open .accordion-chevron {
-    transform: rotate(180deg);
-    background: var(--ink);
-    border-color: var(--ink);
-  }
-  .accordion-item.open .accordion-chevron svg { stroke: var(--paper); }
-  .accordion-chevron svg {
-    width: 14px; height: 14px;
-    stroke: var(--ink-2);
-    stroke-width: 1.5;
-    fill: none;
-    transition: stroke 160ms;
-  }
-  .accordion-body {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 400ms ease, opacity 300ms ease;
-    opacity: 0;
-  }
-  .accordion-item.open .accordion-body {
-    opacity: 1;
-  }
-  .accordion-inner {
-    padding-bottom: 40px;
-  }
-  .case-cred {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11.5px;
-    color: var(--mute);
-    line-height: 1.6;
-    margin: 0 0 20px;
-    max-width: 72ch;
-    letter-spacing: 0.01em;
-  }
-  .case-para {
-    margin: 0;
-    font-size: 16.5px;
-    color: var(--ink-2);
-    line-height: 1.65;
-    max-width: 62ch;
-  }
-  .case-para + .case-para { margin-top: 12px; }
-  .case-metrics {
-    margin-top: 32px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-    border-top: 1px solid var(--rule);
-  }
-  .case-metric {
-    padding: 20px 20px 4px 0;
-    border-left: 1px solid var(--rule);
-    padding-left: 20px;
-  }
-  .case-metric:first-child { border-left: 0; padding-left: 0; }
-  .case-metric .k {
-    font-family: "Inter Tight", sans-serif;
-    font-size: clamp(20px, 2vw, 26px);
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
-  .case-metric .v {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11px;
-    color: var(--mute);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-top: 8px;
-  }
-  .sys-cred {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11px;
-    color: var(--mute);
-    letter-spacing: 0.02em;
-    margin: 0 0 10px;
-  }
-  @media (max-width: 860px) {
-    .case-metrics { grid-template-columns: 1fr; }
-    .case-metric { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 16px; }
-    .case-metric:first-child { border-top: 0; padding-top: 20px; }
-  }
-  @media (max-width: 640px) {
-    .accordion-left { flex-wrap: wrap; gap: 10px; }
-  }
-
-  /* ---------- Why Us ---------- */
-  .why-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-    border-top: 1px solid var(--rule);
-  }
-  .why-card {
-    padding: 40px 32px 44px 0;
-    border-left: 1px solid var(--rule);
-    padding-left: 32px;
-  }
-  .why-card:first-child { border-left: 0; padding-left: 0; }
-  .why-card { text-align: center; }
-  .why-card .why-icon {
-    width: 80px; height: 80px;
-    display: flex; align-items: center; justify-content: center;
-    background: #f0e2d5;
-    background: color-mix(in oklab, var(--accent) 12%, var(--paper));
-    border-radius: 16px;
-    margin: 0 auto 28px;
-  }
-  .why-card .why-icon svg {
-    width: 38px; height: 38px;
-    stroke: var(--accent);
-    stroke-width: 1.5;
-    fill: none;
-  }
-  /* Animated icons */
-  @media (prefers-reduced-motion: no-preference) {
-    .why-card:nth-child(1) .why-icon svg {
-      animation: iconRock 3s ease-in-out infinite;
-      transform-origin: 70% 70%;
-    }
-    .why-card:nth-child(2) .why-icon svg {
-      animation: iconRing 3s ease-in-out infinite;
-      transform-origin: top center;
-    }
-    .why-card:nth-child(3) .why-icon svg {
-      animation: iconBounce 2.8s ease-in-out infinite;
-    }
-  }
-  @keyframes iconRock {
-    0%, 100% { transform: rotate(0deg); }
-    25% { transform: rotate(12deg); }
-    75% { transform: rotate(-8deg); }
-  }
-  @keyframes iconRing {
-    0%, 100% { transform: rotate(0deg); }
-    10% { transform: rotate(10deg); }
-    20% { transform: rotate(-8deg); }
-    30% { transform: rotate(5deg); }
-    40% { transform: rotate(0deg); }
-  }
-  @keyframes iconBounce {
-    0%, 100% { transform: translateY(0); }
-    40% { transform: translateY(-3px); }
-    60% { transform: translateY(1px); }
-  }
-  .why-card h3 {
-    font-family: "Inter Tight", sans-serif;
-    font-size: 22px;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    margin: 0 0 12px;
-  }
-  .why-card p {
-    color: var(--ink-2);
-    font-size: 15px;
-    line-height: 1.6;
-    margin: 0;
-  }
-  /* Why card hover */
-  .why-card {
-    transition: transform 250ms ease, background 250ms ease;
-    border-radius: 4px;
-    position: relative;
-  }
-  .why-card:hover {
-    transform: translateY(-4px);
-    background: #f1ece3;
-    background: color-mix(in oklab, var(--accent) 4%, var(--paper));
-  }
-  .why-card:hover .why-icon {
-    background: #eddccb;
-    background: color-mix(in oklab, var(--accent) 22%, var(--paper));
-    transition: background 250ms ease;
-  }
-  @media (max-width: 760px) {
-    .why-grid { grid-template-columns: 1fr; }
-    .why-card { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding: 32px 0; }
-    .why-card:first-child { border-top: 0; }
-    .why-card:hover { transform: none; }
-  }
-
-  /* ---------- Services ---------- */
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-    border-top: 1px solid var(--rule);
-  }
-  .svc-card {
-    padding: 32px 28px 36px 0;
-    border-left: 1px solid var(--rule);
-    padding-left: 28px;
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.5s ease, transform 0.5s ease, background 200ms ease;
-  }
-  .no-js .svc-card {
-    opacity: 1;
-    transform: none;
-  }
-  .svc-card.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .svc-card:first-child { border-left: 0; padding-left: 0; }
-  .svc-card:nth-child(4),
-  .svc-card:nth-child(5),
-  .svc-card:nth-child(6) { border-top: 1px solid var(--rule); }
-  .svc-card:nth-child(4) { border-left: 0; padding-left: 0; }
-
-  /* Service card visual */
-  .svc-visual {
-    height: 110px;
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #f1ece2;
-    background: color-mix(in oklab, var(--accent) 5%, var(--paper));
-    border-radius: 8px;
-    overflow: hidden;
-    position: relative;
-  }
-  .svc-visual svg {
-    width: 100%;
-    height: 100%;
-  }
-
-  /* Animation classes for service visuals */
-  @media (prefers-reduced-motion: no-preference) {
-    /* Content: sliding blocks */
-    .anim-pipeline .block {
-      animation: pipeSlide 3s ease-in-out infinite;
-      opacity: 0;
-    }
-    .anim-pipeline .block:nth-child(1) { animation-delay: 0s; }
-    .anim-pipeline .block:nth-child(2) { animation-delay: 0.6s; }
-    .anim-pipeline .block:nth-child(3) { animation-delay: 1.2s; }
-    @keyframes pipeSlide {
-      0% { transform: translateX(-30px); opacity: 0; }
-      20% { opacity: 1; }
-      60% { transform: translateX(40px); opacity: 1; }
-      80% { opacity: 0; }
-      100% { transform: translateX(40px); opacity: 0; }
-    }
-
-    /* CRM: data dots flowing */
-    .anim-flow .dot {
-      animation: flowDot 2.5s ease-in-out infinite;
-      opacity: 0;
-    }
-    .anim-flow .dot:nth-child(4) { animation-delay: 0s; }
-    .anim-flow .dot:nth-child(5) { animation-delay: 0.4s; }
-    .anim-flow .dot:nth-child(6) { animation-delay: 0.8s; }
-    @keyframes flowDot {
-      0% { opacity: 0; }
-      15% { opacity: 1; }
-      85% { opacity: 1; }
-      100% { opacity: 0; }
-    }
-
-    /* Outbound: checkmarks appearing */
-    .anim-fanout .check {
-      opacity: 0;
-      animation: checkPop 3s ease-out infinite;
-    }
-    .anim-fanout .check:nth-child(4) { animation-delay: 0.3s; }
-    .anim-fanout .check:nth-child(5) { animation-delay: 0.8s; }
-    .anim-fanout .check:nth-child(6) { animation-delay: 1.3s; }
-    @keyframes checkPop {
-      0%, 15% { opacity: 0; transform: scale(0.5); }
-      25% { opacity: 1; transform: scale(1.1); }
-      35%, 80% { opacity: 1; transform: scale(1); }
-      100% { opacity: 0; transform: scale(1); }
-    }
-
-    /* Documents: scan line */
-    .anim-scan .scanline {
-      animation: scanDown 2.8s ease-in-out infinite;
-    }
-    @keyframes scanDown {
-      0% { transform: translateY(-24px); opacity: 0; }
-      10% { opacity: 1; }
-      50% { transform: translateY(24px); opacity: 1; }
-      60% { opacity: 0; }
-      100% { transform: translateY(-24px); opacity: 0; }
-    }
-
-    /* AI: branching dots */
-    .anim-branch .traveler {
-      opacity: 0;
-      animation: branchTravel 3s ease-in-out infinite;
-    }
-    .anim-branch .traveler:nth-child(5) { animation-delay: 0s; }
-    .anim-branch .traveler:nth-child(6) { animation-delay: 0.5s; }
-    .anim-branch .traveler:nth-child(7) { animation-delay: 1s; }
-    @keyframes branchTravel {
-      0% { opacity: 0; }
-      20% { opacity: 1; }
-      80% { opacity: 1; }
-      100% { opacity: 0; }
-    }
-
-    /* Custom: lines drawing */
-    .anim-nodes line {
-      stroke-dasharray: 60;
-      stroke-dashoffset: 60;
-      animation: drawLine 2.5s ease-in-out infinite;
-    }
-    .anim-nodes line:nth-child(5) { animation-delay: 0.2s; }
-    .anim-nodes line:nth-child(6) { animation-delay: 0.5s; }
-    .anim-nodes line:nth-child(7) { animation-delay: 0.8s; }
-    .anim-nodes line:nth-child(8) { animation-delay: 1.1s; }
-    @keyframes drawLine {
-      0% { stroke-dashoffset: 60; }
-      40% { stroke-dashoffset: 0; }
-      70% { stroke-dashoffset: 0; }
-      100% { stroke-dashoffset: 60; }
-    }
-  }
-
-  /* Service card hover + tilt */
-  .svc-card {
-    border-radius: 4px;
-    position: relative;
-  }
-  .svc-card:hover {
-    will-change: transform;
-  }
-  .svc-card:hover {
-    background: #f2ede4;
-    background: color-mix(in oklab, var(--accent) 3%, var(--paper));
-  }
-  .svc-card:hover .svc-visual {
-    background: #ede2d4;
-    background: color-mix(in oklab, var(--accent) 10%, var(--paper));
-  }
-  .svc-card h3 {
-    font-family: "Inter Tight", sans-serif;
-    font-size: 20px;
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    margin: 0 0 10px;
-    transition: color 200ms ease;
-  }
-  .svc-card:hover h3 { color: var(--accent); }
-  .svc-card p {
-    color: var(--ink-2);
-    font-size: 14.5px;
-    line-height: 1.55;
-    margin: 0;
-  }
-  .svc-label {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 10px;
-    color: var(--mute);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 14px;
-    display: block;
-  }
-  @media (max-width: 900px) {
-    .services-grid { grid-template-columns: repeat(2, 1fr); }
-    .svc-card:nth-child(3) { border-top: 1px solid var(--rule); }
-    .svc-card:nth-child(3) { border-left: 0; padding-left: 0; }
-    .svc-card:nth-child(4) { border-left: 1px solid var(--rule); padding-left: 28px; }
-    .svc-card:nth-child(5) { border-left: 0; padding-left: 0; }
-  }
-  @media (max-width: 520px) {
-    .services-grid { grid-template-columns: 1fr; }
-    .svc-card { border-left: 0 !important; padding-left: 0 !important; border-top: 1px solid var(--rule); }
-    .svc-card:first-child { border-top: 0; }
-    .svc-visual { height: 90px; }
-  }
-
-  /* ---------- Process ---------- */
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0;
-    border-top: 1px solid var(--rule);
-  }
-  .step {
-    padding: 40px 28px 48px 0;
-    border-left: 1px solid var(--rule);
-    padding-left: 28px;
-    position: relative;
-  }
-  .step:first-child { border-left: 0; padding-left: 0; }
-  .step-num {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11.5px;
-    color: var(--accent-ink);
-    background: #eddccc;
-    background: color-mix(in oklab, var(--accent) 20%, var(--paper));
-    padding: 3px 8px;
-    border-radius: 3px;
-    letter-spacing: 0.04em;
-    display: inline-block;
-  }
-  .step h3 {
-    margin-top: 20px;
-    font-family: "Inter Tight", sans-serif;
-    font-size: 24px;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-  }
-  .step p {
-    margin-top: 18px;
-    color: var(--ink-2);
-    font-size: 15px;
-    line-height: 1.65;
-  }
-  .step-tick {
-    position: absolute;
-    top: 0; left: 0;
-    width: 24px; height: 1px;
-    background: var(--accent);
-  }
-  .step:first-child .step-tick { left: 0; }
-  .step:not(:first-child) .step-tick { left: 28px; }
-  /* Step hover */
-  .step {
-    transition: background 250ms ease;
-    border-radius: 4px;
-  }
-  .step:hover {
-    background: #f1ece3;
-    background: color-mix(in oklab, var(--accent) 4%, var(--paper));
-  }
-  .step:hover .step-tick {
-    width: 100%;
-    transition: width 400ms ease;
-  }
-  .step:hover .step-num {
-    background: var(--accent);
-    color: var(--paper);
-    transition: background 200ms ease, color 200ms ease;
-  }
-  .step:hover h3 {
-    color: var(--accent);
-    transition: color 200ms ease;
-  }
-  @media (max-width: 900px) {
-    .steps { grid-template-columns: repeat(2, 1fr); }
-    .step:nth-child(3) { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
-    .step:nth-child(3), .step:nth-child(4) { border-top: 1px solid var(--rule); }
-    .step:nth-child(3) .step-tick { left: 0; }
-  }
-  @media (max-width: 520px) {
-    .steps { grid-template-columns: 1fr; }
-    .step { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding: 36px 0; }
-    .step:first-child { border-top: 0; padding-top: 0; }
-    .step .step-tick { left: 0; }
-  }
-
-  /* ---------- Final CTA ---------- */
-  .final {
-    background: var(--ink);
-    color: var(--paper);
-    padding: 120px 0;
-    border-radius: 4px;
-    margin: 0 var(--pad) 64px;
-    margin-inline: clamp(0px, 2vw, 32px);
-    position: relative;
-    overflow: hidden;
-  }
-  .final::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
-    background-size: 3px 3px;
-    pointer-events: none;
-  }
-  .final .wrap { max-width: 1100px; }
-  .final h2 { color: var(--paper); max-width: 18ch; }
-  .final .mono { color: rgba(243, 239, 231, 0.55); }
-  .final p {
-    margin-top: 28px;
-    color: rgba(243, 239, 231, 0.72);
-    font-size: clamp(16.5px, 1.35vw, 18.5px);
-    max-width: 54ch;
-    line-height: 1.55;
-  }
-  .final .label-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 40px;
-    padding-bottom: 24px;
-    border-bottom: 1px solid rgba(243, 239, 231, 0.12);
-  }
-  .final .btn {
-    background: var(--paper);
-    color: var(--ink);
-    border-color: var(--paper);
-    margin-top: 40px;
-  }
-  .final .btn:hover {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-ink);
-  }
-
-  /* ---------- Footer ---------- */
-  .foot {
-    border-top: 1px solid var(--rule);
-    padding: 48px 0 40px;
-  }
-  .foot-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr 1fr 1fr;
-    gap: 32px;
-    align-items: start;
-  }
-  .foot .logo { font-size: 20px; }
-  .foot-col .mono { display: block; margin-bottom: 10px; }
-  .foot-col a, .foot-col span {
-    display: block;
-    font-size: 14.5px;
-    color: var(--ink-2);
-    padding: 6px 0;
-  }
-  .foot-col a:hover { color: var(--accent); }
-  .foot-bottom {
-    margin-top: 64px;
-    padding-top: 24px;
-    border-top: 1px solid var(--rule);
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-  .foot-bottom .mono { color: var(--mute); }
-  @media (max-width: 760px) {
-    .foot-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
-    .final { padding: 80px 0; }
-  }
-
-  /* ---------- Mobile polish (≤520px) ---------- */
-  @media (max-width: 520px) {
-    .nav-inner { height: 56px; }
-    .hero { padding-top: 100px; padding-bottom: 64px; }
-    .hero h1 { margin-top: 20px !important; }
-    .hero-sub { font-size: 15.5px; }
-    .section { padding: 64px 0; }
-    .section-head { padding-bottom: 24px; margin-bottom: 32px; }
-    .accordion-header { padding-top: 24px; padding-bottom: 24px; }
-    .accordion-chevron { top: 20px; }
-    .accordion-client { font-size: 20px; }
-    .accordion-inner { padding-bottom: 28px; }
-    .why-card .why-icon { width: 64px; height: 64px; border-radius: 12px; }
-    .why-card .why-icon svg { width: 30px; height: 30px; }
-    .why-card { padding: 28px 0; }
-    .why-card h3 { font-size: 20px; margin-bottom: 8px; }
-    .step { padding: 32px 0; }
-    .step h3 { font-size: 22px; margin-top: 16px; }
-    .step p { margin-top: 14px; }
-    .final { padding: 64px 0; }
-    .final .label-row { margin-bottom: 28px; padding-bottom: 16px; }
-    .final h2 { font-size: 28px; }
-    .final p { margin-top: 20px; }
-    .final .btn { margin-top: 28px; }
-    .foot { padding: 40px 0 32px; }
-    .foot-bottom { margin-top: 40px; padding-top: 20px; }
-  }
-
-</style>
+<meta name="twitter:image" content="https://augmentloop.com/og.jpg?v=20261104">
+<meta name="theme-color" content="#0a0c09">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "AugmentLoop",
+  "url": "https://augmentloop.com/"
+}
+</script>
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the headline's italic and the hero panel's figures are on the first screen too: fetched with the page, not after the CSS, so the text does not jump when they arrive (decision 70) -->
+<link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
+<a class="skip" href="#businesses">Skip to the builds</a>
 
-<!-- Navigation -->
-<nav class="nav" id="nav">
-  <div class="wrap nav-inner">
-    <a href="#" class="logo" aria-label="AugmentLoop home">
-      <span class="logo-mark" aria-hidden="true"></span>
-      AugmentLoop
-    </a>
-    <div class="nav-links">
-      <a href="#work" class="link">Case Studies</a>
-      <a href="#about" class="link">About</a>
-      <a href="https://calendly.com/mukund-augmentloop/30min" class="btn">
-        Let's talk
-        <span class="arrow" aria-hidden="true">
-          <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-      </a>
-    </div>
-  </div>
-</nav>
+<!-- Still light ribbon: shown only when the live one in sky.js cannot run (no script) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c5f84f" stop-opacity="0"/><stop offset=".45" stop-color="#d9ff8a" stop-opacity=".9"/><stop offset="1" stop-color="#6fa0c8" stop-opacity="0"/></linearGradient>
+    <filter id="bl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <symbol id="rib" viewBox="0 0 1000 900">
+    <path d="M980,-40 C640,120 300,280 330,470 C360,650 700,700 1040,860" stroke="url(#rg)" stroke-width="46" filter="url(#bl)" opacity=".32" fill="none"/>
+    <path d="M980,-40 C640,120 300,280 330,470 C360,650 700,700 1040,860" stroke="url(#rg)" stroke-width="14" filter="url(#bl)" opacity=".75" fill="none"/>
+    <path d="M984,-34 C650,126 310,288 338,470 C366,646 696,696 1040,854" stroke="#f4ffd8" stroke-width="2.2" opacity=".7" fill="none"/>
+    <path d="M970,-50 C630,110 290,270 318,470 C346,660 704,706 1040,870" stroke="url(#rg)" stroke-width="1.2" opacity=".8" fill="none"/>
+    <path d="M960,-60 C610,100 270,260 300,470 C330,670 712,716 1040,885" stroke="url(#rg)" stroke-width="1" opacity=".55" fill="none"/>
+    <path d="M990,-20 C660,140 330,300 350,470 C372,640 690,690 1040,840" stroke="url(#rg)" stroke-width="2.2" opacity=".9" fill="none"/>
+    <path d="M1000,10 C690,160 370,320 380,470 C392,620 680,670 1040,810" stroke="url(#rg)" stroke-width="1.4" opacity=".7" fill="none"/>
+    <path d="M1000,40 C720,180 410,340 412,470 C414,600 670,650 1040,780" stroke="url(#rg)" stroke-width="1" opacity=".55" fill="none"/>
+    <path d="M1000,70 C750,200 450,360 445,470 C440,580 660,630 1040,750" stroke="url(#rg)" stroke-width=".8" opacity=".4" fill="none"/>
+  </symbol>
+</svg>
 
-<!-- Hero -->
-<header class="hero">
+<div class="sky" aria-hidden="true">
+  <div class="glow"></div>
+  <svg class="rib" id="sky-rib" viewBox="0 0 1000 900" preserveAspectRatio="xMidYMid slice"><g class="drift"><use href="#rib"/></g></svg>
+</div>
+
+<header class="nav" id="nav">
   <div class="wrap">
-    <div class="hero-glyph" aria-hidden="true">
-      <svg viewBox="0 0 600 600">
-        <circle class="ring" cx="300" cy="300" r="298"/>
-        <circle class="ring" cx="300" cy="300" r="240"/>
-        <circle class="ring-accent" cx="300" cy="300" r="180"/>
-        <circle class="ring" cx="300" cy="300" r="120"/>
-        <circle class="ring" cx="300" cy="300" r="60"/>
-        <line class="cross" x1="0" y1="300" x2="600" y2="300"/>
-        <line class="cross" x1="300" y1="0" x2="300" y2="600"/>
-        <g class="spin">
-          <g>
-            <line class="tick" x1="300" y1="2" x2="300" y2="22"/>
-            <line class="tick" x1="300" y1="2" x2="300" y2="22" transform="rotate(30 300 300)"/>
-            <line class="tick" x1="300" y1="2" x2="300" y2="22" transform="rotate(60 300 300)"/>
-            <line class="tick-accent" x1="300" y1="2" x2="300" y2="22" transform="rotate(90 300 300)"/>
-            <line class="tick" x1="300" y1="2" x2="300" y2="22" transform="rotate(120 300 300)"/>
-            <line class="tick" x1="300" y1="2" x2="300" y2="22" transform="rotate(150 300 300)"/>
-            <line class="tick" x1="300" y1="2" x2="300" y2="22" transform="rotate(180 300 300)"/>
-            <line class="tick" x1="300" y1="2" x2="300" y2="22" transform="rotate(210 300 300)"/>
-            <line class="tick" x1="300" y1="2" x2="300" y2="22" transform="rotate(240 300 300)"/>
-            <line class="tick-accent" x1="300" y1="2" x2="300" y2="22" transform="rotate(270 300 300)"/>
-            <line class="tick" x1="300" y1="2" x2="300" y2="22" transform="rotate(300 300 300)"/>
-            <line class="tick" x1="300" y1="2" x2="300" y2="22" transform="rotate(330 300 300)"/>
-          </g>
-        </g>
-        <g class="spin-rev">
-          <line class="tick-accent" x1="300" y1="120" x2="300" y2="138"/>
-          <line class="tick" x1="300" y1="120" x2="300" y2="134" transform="rotate(45 300 300)"/>
-          <line class="tick" x1="300" y1="120" x2="300" y2="134" transform="rotate(90 300 300)"/>
-          <line class="tick" x1="300" y1="120" x2="300" y2="134" transform="rotate(135 300 300)"/>
-          <line class="tick-accent" x1="300" y1="120" x2="300" y2="138" transform="rotate(180 300 300)"/>
-          <line class="tick" x1="300" y1="120" x2="300" y2="134" transform="rotate(225 300 300)"/>
-          <line class="tick" x1="300" y1="120" x2="300" y2="134" transform="rotate(270 300 300)"/>
-          <line class="tick" x1="300" y1="120" x2="300" y2="134" transform="rotate(315 300 300)"/>
-        </g>
-        <circle cx="300" cy="300" r="3" fill="var(--accent)"/>
-      </svg>
-    </div>
-
-    <h1 style="margin-top:40px;">
-      AI systems that <span class="accent">run your operations</span> while you close deals.
-    </h1>
-
-    <div class="hero-foot">
-      <p class="hero-sub">
-        We build, test, and maintain production automation for agencies. Your team stops doing ops by hand and starts closing deals. No templates, no off-the-shelf shortcuts.
-      </p>
-      <a href="https://calendly.com/mukund-augmentloop/30min" class="btn btn-lg hero-cta">
-        Let's talk
-        <span class="arrow" aria-hidden="true">
-          <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-      </a>
-    </div>
+    <a class="logo" href="#top" aria-label="AugmentLoop, back to the top"><svg class="logo-mark" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="16" r="7.2" fill="none" stroke="#c0652a" stroke-width="2"/></svg><span translate="no">AugmentLoop</span></a>
+    <nav class="jump-nav" aria-label="Jump to a business">
+      <a href="#ecommerce" data-spy="ecommerce">E-commerce</a>
+      <a href="#real-estate" data-spy="real-estate">Real estate</a>
+      <a href="#hackathon" data-spy="hackathon">Hackathon</a>
+      <a href="#ai-agency" data-spy="ai-agency">AI agency</a>
+      <a href="#our-tools" data-spy="our-tools">Our own tools</a>
+    </nav>
+    <button class="motion-i" type="button" data-motion-t aria-pressed="false" aria-label="Pause motion" title="Pause motion" hidden><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path class="i-pause" d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="i-play" d="M5.5 3.8v8.4L12 8z" fill="currentColor"/></svg></button>
+    <a class="btn btn-lime" href="https://calendly.com/mukund-augmentloop/30min">Let's talk</a>
   </div>
+  <!-- phone: the same jumps as chips, shown once the visitor is past the hero -->
+  <nav class="chips" id="chips" aria-label="Jump to a business (phone)">
+    <a href="#ecommerce" data-spy="ecommerce">E-commerce</a>
+    <a href="#real-estate" data-spy="real-estate">Real estate</a>
+    <a href="#hackathon" data-spy="hackathon">Hackathon</a>
+    <a href="#ai-agency" data-spy="ai-agency">AI agency</a>
+    <a href="#our-tools" data-spy="our-tools">Our own tools</a>
+    <a href="#more" data-spy="more">More we built</a>
+  </nav>
 </header>
 
-<!-- Stats -->
-<section aria-label="Stats" class="wrap reveal" style="padding: 0;">
-  <div class="stats">
-    <div class="stat">
-      <div class="stat-num"><span style="color: var(--accent);" data-count="15">0</span><span class="unit">h/wk</span></div>
-      <div class="stat-label">Time given back to clients</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num"><span data-count="1.5">0</span><span class="unit">M+</span></div>
-      <div class="stat-label">Followers across client brands</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num"><span style="color: var(--accent);" data-count="48">0</span><span class="unit">K+</span></div>
-      <div class="stat-label">Avg reach per automated post</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num"><span data-count="4">0</span></div>
-      <div class="stat-label">Industries served</div>
-    </div>
-  </div>
-</section>
-
-<!-- Case Studies -->
-<section id="work" class="section">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="mono"><span class="dot"></span>1 / Case Studies</span>
-      <h2>Some of our work.</h2>
-    </div>
-
-    <!-- Ji Martial Arts -->
-    <div class="accordion-item open">
-      <div class="accordion-header" role="button" tabindex="0" aria-expanded="true" aria-controls="panel-ji">
-        <div class="accordion-left">
-          <span class="accordion-client">Ji Martial Arts</span>
-          <span class="accordion-tag"><span class="pulse"></span>LIVE</span>
-        </div>
-        <div class="accordion-right">
-          <div class="accordion-preview">
-            <div class="preview-metric">
-              <div class="pm-value"><span class="dollar">$4K+</span>/mo</div>
-              <div class="pm-label">Est. content savings</div>
-            </div>
-            <div class="preview-divider"></div>
-            <div class="preview-metric">
-              <div class="pm-value">48K+</div>
-              <div class="pm-label">Avg reach per reel</div>
-            </div>
-          </div>
-          <div class="accordion-chevron">
-            <svg viewBox="0 0 16 16"><polyline points="4 6 8 10 12 6"/></svg>
-          </div>
-        </div>
-      </div>
-      <div class="accordion-body" id="panel-ji" role="region">
-        <div class="accordion-inner">
-          <p class="case-cred">
-            1.5M+ followers. 3 Guinness World Records. Featured on NPR, FOX, Israel Adesanya podcast. Represented by Connect Management (Google, Netflix, Sony roster).
-          </p>
-          <p class="case-para">
-            Their team coordinated daily content by hand. Scheduling, resizing, captioning, posting.
-          </p>
-          <p class="case-para">
-            Now a system does it. Generated, rendered, posted. Zero manual steps. Running daily since February 2026.
-          </p>
-          <div class="case-metrics">
-            <div class="case-metric">
-              <div class="k">48K+</div>
-              <div class="v">Avg reach per reel</div>
-            </div>
-            <div class="case-metric">
-              <div class="k">Daily</div>
-              <div class="v">Content, zero manual work</div>
-            </div>
-            <div class="case-metric">
-              <div class="k">Feb 2026</div>
-              <div class="v">Running since</div>
-            </div>
-          </div>
-        </div>
+<main id="top">
+  <!-- ============================== HERO -->
+  <section class="wrap hero" aria-labelledby="hero-h" data-sky="comet 1">
+    <div class="hero-copy">
+      <h1 id="hero-h" class="rise" style="--d:0">The AI team <em class="s">inside your business.</em></h1>
+      <p class="lede rise" style="--d:1">We run the work that moves your numbers, own the result, and know your business better every month.</p>
+      <div class="cta rise" style="--d:2">
+        <a class="btn btn-lime btn-lg" href="https://calendly.com/mukund-augmentloop/30min">Book a call</a>
+        <a class="btn btn-dark btn-lg" href="#businesses"><span class="play" aria-hidden="true"></span>See the builds</a>
       </div>
     </div>
 
-    <!-- Rivina Recruitment -->
-    <div class="accordion-item">
-      <div class="accordion-header" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-rivina">
-        <div class="accordion-left">
-          <span class="accordion-client">Rivina Recruitment</span>
-          <span class="accordion-tag"><span class="pulse"></span>LIVE</span>
-        </div>
-        <div class="accordion-right">
-          <div class="accordion-preview">
-            <div class="preview-metric">
-              <div class="pm-value"><span class="dollar">$23K+</span>/yr</div>
-              <div class="pm-label">Est. payroll saved</div>
-            </div>
-            <div class="preview-divider"></div>
-            <div class="preview-metric">
-              <div class="pm-value">15h/wk</div>
-              <div class="pm-label">Back to the team</div>
-            </div>
-          </div>
-          <div class="accordion-chevron">
-            <svg viewBox="0 0 16 16"><polyline points="4 6 8 10 12 6"/></svg>
-          </div>
-        </div>
+    <div class="run-stage">
+    <figure class="panel run rise" style="--d:2" id="hero-run" aria-label="The lead engine's run on 6 October: it reads the county tax roll, skips houses with nothing owed, prices each house behind on taxes from recent sales nearby, works out the most to pay and adds it to today's list. 19 houses priced.">
+      <div class="slab-edge" aria-hidden="true"></div>
+      <div class="glass" aria-hidden="true"></div>
+      <div class="hd mono"><span>Today's list</span><span class="dim">19 houses priced</span><span class="state"><i aria-hidden="true"></i>running</span></div>
+      <div class="flow f-hero" data-depth="true" data-routes="roll price pay list | roll price pay list | roll skip" aria-hidden="true">
+        <div class="run-tools" aria-hidden="true"><span>↖</span><span>+</span><span>↷</span></div>
+        <span class="run-zoom mono" aria-hidden="true">100%</span>
+        <span class="fn" data-k="roll" style="--c:1;--r:1;--rs:2">County tax roll<small>read every morning</small></span>
+        <span class="fn" data-k="price" style="--c:2;--r:1">Price from recent sales<small>repairs, fee off</small></span>
+        <span class="fn dim-node" data-k="skip" style="--c:2;--r:2">Skip<small>nothing owed</small></span>
+        <span class="fn" data-k="pay" style="--c:3;--r:1">Most to pay<small>per house</small></span>
+        <span class="fn end" data-k="list" style="--c:4;--r:1;--rs:2">Today's list<small>most behind first</small></span>
+        <span class="ft mono" data-e="roll>price">behind</span>
+        <span class="ft mono" data-e="roll>skip">paid up</span>
       </div>
-      <div class="accordion-body" id="panel-rivina" role="region">
-        <div class="accordion-inner">
-          <p class="case-para">
-            Every candidate intake: 45 minutes across three tools. Copy data, search for duplicates, create the record, upload the resume. By hand. For every single candidate.
-          </p>
-          <p class="case-para">
-            Now the form submits and the system handles it. Smart dedup, automatic CRM entry, resume upload. Nothing entered twice, nothing dropped.
-          </p>
-          <div class="case-metrics">
-            <div class="case-metric">
-              <div class="k">45 to 2 min</div>
-              <div class="v">Per intake</div>
-            </div>
-            <div class="case-metric">
-              <div class="k">15h/wk</div>
-              <div class="v">Back to the team</div>
-            </div>
-            <div class="case-metric">
-              <div class="k">0</div>
-              <div class="v">Dropped candidates</div>
-            </div>
-          </div>
-        </div>
+      <div class="runs mono" aria-hidden="true">
+        <div class="lbl">last houses priced</div>
+        <ol id="runs">
+          <li class="f"><span class="dot"></span><span>Grand Prairie, 3 years behind</span><span>$121,158</span></li>
+          <li><span class="dot"></span><span>Grand Prairie, 10 years behind</span><span>$104,936</span></li>
+          <li><span class="dot"></span><span>Carrollton, tax suit filed</span><span>$243,981</span></li>
+        </ol>
       </div>
+      <figcaption class="tagline mono"><span>real figures, streets hidden</span><span>6 Oct run</span></figcaption>
+    </figure>
     </div>
 
-    <!-- Document Automation - Allix GmbH -->
-    <div class="accordion-item">
-      <div class="accordion-header" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-allix">
-        <div class="accordion-left">
-          <span class="accordion-client">Allix GmbH</span>
-          <span class="accordion-tag"><span class="pulse"></span>LIVE</span>
-        </div>
-        <div class="accordion-right">
-          <div class="accordion-preview">
-            <div class="preview-metric">
-              <div class="pm-value"><span class="dollar">$18K+</span>/yr</div>
-              <div class="pm-label">Est. admin costs saved</div>
-            </div>
-            <div class="preview-divider"></div>
-            <div class="preview-metric">
-              <div class="pm-value">Zero</div>
-              <div class="pm-label">Manual filing</div>
-            </div>
-          </div>
-          <div class="accordion-chevron">
-            <svg viewBox="0 0 16 16"><polyline points="4 6 8 10 12 6"/></svg>
-          </div>
-        </div>
-      </div>
-      <div class="accordion-body" id="panel-allix" role="region">
-        <div class="accordion-inner">
-          <p class="case-cred">
-            Swiss workflow automation firm. 15+ years in business. Serves SMEs across the DACH region.
-          </p>
-          <p class="case-para">
-            Every invoice had to be manually filed from their ERP into the document management system. Staff time spent on data entry instead of client work.
-          </p>
-          <p class="case-para">
-            Now invoices flow automatically. ERP to archive, filed and indexed. No human touch. Expanding to additional document types across their client portfolio.
-          </p>
-          <div class="case-metrics">
-            <div class="case-metric">
-              <div class="k">Zero</div>
-              <div class="v">Manual filing</div>
-            </div>
-            <div class="case-metric">
-              <div class="k">ERP to DMS</div>
-              <div class="v">Fully automated</div>
-            </div>
-            <div class="case-metric">
-              <div class="k">Expanding</div>
-              <div class="v">Additional doc types</div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <!-- what changed for the owners, on the first screen (live site's number strip; reel 23 numbers at 13.3 s) -->
+    <nav class="outs" data-screen="outs" data-delay="650" aria-label="What changed for our clients">
+      <a href="#ecommerce" data-step="1"><span class="l">Ji Martial Arts</span><span class="v">$4K+</span><span class="c">a month in content savings</span></a>
+      <a href="#real-estate" data-step="2"><span class="l">A Dallas real estate investor</span><span class="v">~15<small> min</small></span><span class="c">to price a deal, down from about a month</span></a>
+      <a href="#more" data-step="3"><span class="l">A recruiting agency</span><span class="v">2<small> min</small></span><span class="c">per candidate intake, from 45</span></a>
+      <a href="#hackathon" data-step="4"><span class="l">Swans Applied AI Hackathon</span><span class="v">3<small>rd</small></span><span class="c">of 200+ teams</span></a>
+    </nav>
+  </section>
+
+  <!-- ============================== THE AI AUDIT (AUG-329): the consultancy video and the offer. Text approved by main 4 Nov. No price, no client names. -->
+  <section class="wrap aud" id="audit" aria-labelledby="aud-h">
+    <p class="aud-k mono">The AI audit</p>
+    <h2 id="aud-h" class="blur-in">Find the hours that go missing, <span class="tone">then fix them in order.</span></h2>
+    <p class="aud-lede">Most businesses fall into the same trap. They fix what people complain about loudest, while the hours that really go missing never get counted. In two weeks we find them.</p>
+    <!-- The video is Mukund's own Loom, same cover-card pattern as AUG-237 below: our poster and a play button, Loom's embed swapped in on click, nothing from Loom fetched before the click.
+         The Loom id lives in ONE place, data-loom-id. While it reads LOOM_ID_PLACEHOLDER the click does nothing (no Loom request). -->
+    <figure class="aud-frame">
+      <button class="wt-cover aud-cover" type="button" hidden data-loom-id="1abc658e12ef48cbb8159d17c40b5d18" aria-label="Play the video: the AI audit, 79 seconds">
+        <img src="tools/consultancy-audit-poster.jpg" alt="" width="1280" height="720" decoding="async">
+        <span class="wt-play" aria-hidden="true"></span>
+      </button>
+      <noscript><p class="wt-nojs">Turn on JavaScript to watch the video.</p></noscript>
+      <script>
+        (function () {
+          var b = document.querySelector('.aud-cover');
+          if (!b) return;
+          b.hidden = false;
+          b.addEventListener('click', function () {
+            var id = b.getAttribute('data-loom-id');
+            if (!id || id === 'LOOM_ID_PLACEHOLDER') return;
+            var f = document.createElement('iframe');
+            f.src = 'https://www.loom.com/embed/' + id + '?hideEmbedTopBar=true&hide_owner=true&hide_title=true&hide_share=true&autoplay=1';
+            f.title = 'The AI audit, a 79-second video';
+            f.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture');
+            f.setAttribute('allowfullscreen', '');
+            f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+            b.replaceWith(f);
+            f.focus();
+          });
+        })();
+      </script>
+    </figure>
+    <ol class="aud-steps">
+      <li><span class="n mono">1</span><h3>Map</h3><p>We agree what a win looks like for you, then follow how work really moves through your team, to see where it sits waiting and what takes too long.</p></li>
+      <li><span class="n mono">2</span><h3>Size</h3><p>A real number on each problem, in hours and money, from your own data.</p></li>
+      <li><span class="n mono">3</span><h3>Sequence</h3><p>Quick wins first, like merging tools that overlap, which save you money before we build anything. Then the bigger fixes, where AI takes real work off your team.</p></li>
+    </ol>
+    <div class="aud-out">
+      <div class="aud-card"><p class="aud-ct mono">You leave with</p><p>The full picture in two weeks, and a twelve-week roadmap of what to do first and what each fix gives back.</p></div>
+      <div class="aud-card"><p class="aud-ct mono">The credit</p><p>If we start the build within thirty days, the audit fee comes off the build.</p></div>
     </div>
-
-    <!-- Outbound Pipeline -->
-    <div class="accordion-item">
-      <div class="accordion-header" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-outbound">
-        <div class="accordion-left">
-          <span class="accordion-client">Outbound Pipeline</span>
-        </div>
-        <div class="accordion-right">
-          <div class="accordion-preview">
-            <div class="preview-metric">
-              <div class="pm-value">2.5x</div>
-              <div class="pm-label">Reply rate vs generic</div>
-            </div>
-          </div>
-          <div class="accordion-chevron">
-            <svg viewBox="0 0 16 16"><polyline points="4 6 8 10 12 6"/></svg>
-          </div>
-        </div>
-      </div>
-      <div class="accordion-body" id="panel-outbound" role="region">
-        <div class="accordion-inner">
-          <p class="case-para">
-            Sales teams waste hours researching prospects and writing emails that sound like everyone else's. Low reply rates, high cost per meeting.
-          </p>
-          <p class="case-para">
-            This system does the research automatically: LinkedIn activity, company signals, pain-point matching. Writes personalized outreach with automated QA checks before anything sends. More replies, less busywork.
-          </p>
-        </div>
-      </div>
+    <div class="aud-cta">
+      <a class="btn btn-lime btn-lg" href="https://calendly.com/mukund-augmentloop/30min">Book a call</a>
+      <p class="aud-len">A 30-minute call.</p>
     </div>
+  </section>
 
-    <!-- Legal Intake -->
-    <div class="accordion-item">
-      <div class="accordion-header" role="button" tabindex="0" aria-expanded="false" aria-controls="panel-legal">
-        <div class="accordion-left">
-          <span class="accordion-client">Legal Intake</span>
-        </div>
-        <div class="accordion-right">
-          <div class="accordion-preview">
-            <div class="preview-metric">
-              <div class="pm-value">~90%</div>
-              <div class="pm-label">Less data entry</div>
-            </div>
-            <div class="preview-divider"></div>
-            <div class="preview-metric">
-              <div class="pm-value">3rd / 200+</div>
-              <div class="pm-label">Hackathon placement</div>
-            </div>
-          </div>
-          <div class="accordion-chevron">
-            <svg viewBox="0 0 16 16"><polyline points="4 6 8 10 12 6"/></svg>
-          </div>
-        </div>
-      </div>
-      <div class="accordion-body" id="panel-legal" role="region">
-        <div class="accordion-inner">
-          <p class="case-para">
-            Paralegals spent hours manually extracting data from police reports and entering it into case management systems. Slow intake, risk of missed details.
-          </p>
-          <p class="case-para">
-            This system reads the report, pulls the structured data, creates the case record, generates retainer documents, and emails the client. Built at a hackathon, placed 3rd out of 200+ teams.
-          </p>
-        </div>
-      </div>
+  <!-- ============================== VIDEO (AUG-237): our own cover card (a still, title, play button) in front of Loom's player, so Loom's 1.2x pill,
+       its own first frame and its title never show before play. The click swaps in Loom's embed with autoplay (a click is the user gesture that lets it
+       play with sound). Nothing from Loom is fetched before the click, so Vercel serves a still and no video. The hide flags remove Loom's top bar,
+       owner, title and share button; the "Made with Loom" end pop-up is a Loom account setting, not an embed flag (decision 100) -->
+  <section class="wrap wt" id="video" aria-labelledby="wt-l">
+    <div class="wt-frame">
+      <button class="wt-cover" type="button" hidden aria-label="Play the video: What we have built, in 2 minutes" data-src="https://www.loom.com/embed/7cb99d50a24e43a6bb69cc5b0712910a?hideEmbedTopBar=true&amp;hide_owner=true&amp;hide_title=true&amp;hide_share=true&amp;autoplay=1">
+        <img src="tools/video-cover.webp" alt="" width="1280" height="595" decoding="async">
+        <span class="wt-title" id="wt-l">What we have built, <span class="tone">in 2 minutes</span></span>
+        <span class="wt-play" aria-hidden="true"></span>
+      </button>
+      <noscript><a class="wt-nojs" href="https://www.loom.com/share/7cb99d50a24e43a6bb69cc5b0712910a">What we have built, in 2 minutes: watch the video</a></noscript>
     </div>
-
-  </div>
-</section>
-
-<!-- Why Us -->
-<section class="section" style="padding-top: 40px;">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="mono"><span class="dot"></span>2 / Why Us</span>
-      <h2>Why work with us.</h2>
-    </div>
-
-    <div class="why-grid reveal">
-      <div class="why-card">
-        <div class="why-icon">
-          <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-        </div>
-        <h3>Custom-built to how you actually work</h3>
-        <p>We don't sell templates or off-the-shelf setups. Every system is built around your team's actual workflows, tools, and data.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-icon">
-          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/><line x1="12" y1="2" x2="12" y2="4"/></svg>
-        </div>
-        <h3>You always know it's running</h3>
-        <p>Every system ships with monitoring and alerts baked in. You see exactly what's happening without logging into the backend.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-        </div>
-        <h3>Fixed price. You own it.</h3>
-        <p>Clear scope, fixed price, no hourly billing. When it's done, the system is yours. No vendor lock-in.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Services -->
-<section class="section" style="padding-top: 0;">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="mono"><span class="dot"></span>3 / Services</span>
-      <h2>What we build.</h2>
-    </div>
-
-    <div class="services-grid">
-      <div class="svc-card">
-        <div class="svc-visual anim-pipeline">
-          <svg viewBox="0 0 200 80" fill="none">
-            <!-- Pipeline: content blocks sliding right -->
-            <rect x="20" y="25" width="160" height="30" rx="4" fill="none" stroke="var(--rule-2)" stroke-width="1" stroke-dasharray="4 3"/>
-            <rect x="155" y="20" width="30" height="40" rx="3" fill="none" stroke="var(--accent)" stroke-width="1" opacity="0.4"/>
-            <text x="170" y="44" font-size="7" fill="var(--mute)" text-anchor="middle" font-family="JetBrains Mono">POST</text>
-            <rect class="block" x="30" y="30" width="22" height="20" rx="3" fill="var(--accent)" opacity="0.85"/>
-            <rect class="block" x="58" y="30" width="22" height="20" rx="3" fill="var(--accent)" opacity="0.55"/>
-            <rect class="block" x="86" y="30" width="22" height="20" rx="3" fill="var(--accent)" opacity="0.35"/>
-          </svg>
-        </div>
-        <span class="svc-label">Content</span>
-        <h3>Content Automation</h3>
-        <p>Your team stops scheduling, resizing, and posting by hand. Content goes out daily without anyone touching it.</p>
-      </div>
-      <div class="svc-card">
-        <div class="svc-visual anim-flow">
-          <svg viewBox="0 0 200 80" fill="none">
-            <!-- CRM flow: form -> arrow -> database -->
-            <rect x="15" y="22" width="36" height="36" rx="4" fill="none" stroke="var(--rule-2)" stroke-width="1.2"/>
-            <line x1="17" y1="32" x2="49" y2="32" stroke="var(--rule-2)" stroke-width="0.8"/>
-            <line x1="17" y1="38" x2="42" y2="38" stroke="var(--rule-2)" stroke-width="0.8"/>
-            <line x1="17" y1="44" x2="46" y2="44" stroke="var(--rule-2)" stroke-width="0.8"/>
-            <text x="33" y="28" font-size="6" fill="var(--mute)" text-anchor="middle" font-family="JetBrains Mono">FORM</text>
-            <line x1="58" y1="40" x2="138" y2="40" stroke="var(--rule-2)" stroke-width="1" stroke-dasharray="3 3"/>
-            <circle class="dot" cx="72" cy="40" r="3" fill="var(--accent)"/>
-            <circle class="dot" cx="95" cy="40" r="3" fill="var(--accent)"/>
-            <circle class="dot" cx="118" cy="40" r="3" fill="var(--accent)"/>
-            <rect x="148" y="22" width="36" height="36" rx="4" fill="none" stroke="var(--accent)" stroke-width="1.2"/>
-            <ellipse cx="166" cy="32" rx="12" ry="5" fill="none" stroke="var(--accent)" stroke-width="0.8"/>
-            <line x1="154" y1="32" x2="154" y2="48" stroke="var(--accent)" stroke-width="0.8"/>
-            <line x1="178" y1="32" x2="178" y2="48" stroke="var(--accent)" stroke-width="0.8"/>
-            <ellipse cx="166" cy="48" rx="12" ry="5" fill="none" stroke="var(--accent)" stroke-width="0.8"/>
-          </svg>
-        </div>
-        <span class="svc-label">Operations</span>
-        <h3>CRM Integration</h3>
-        <p>Forms connect directly to your CRM. No copy-pasting, no duplicates, no missed entries. Your team focuses on clients, not data entry.</p>
-      </div>
-      <div class="svc-card">
-        <div class="svc-visual anim-fanout">
-          <svg viewBox="0 0 200 80" fill="none">
-            <!-- Outbound: emails fanning with checkmarks -->
-            <rect x="55" y="15" width="28" height="20" rx="2" fill="none" stroke="var(--rule-2)" stroke-width="1"/>
-            <polyline points="55,15 69,26 83,15" stroke="var(--rule-2)" stroke-width="0.8" fill="none"/>
-            <rect x="86" y="30" width="28" height="20" rx="2" fill="none" stroke="var(--rule-2)" stroke-width="1"/>
-            <polyline points="86,30 100,41 114,30" stroke="var(--rule-2)" stroke-width="0.8" fill="none"/>
-            <rect x="117" y="45" width="28" height="20" rx="2" fill="none" stroke="var(--rule-2)" stroke-width="1"/>
-            <polyline points="117,45 131,56 145,45" stroke="var(--rule-2)" stroke-width="0.8" fill="none"/>
-            <circle class="check" cx="88" cy="22" r="6" fill="var(--accent)" opacity="0.9"/>
-            <polyline class="check" points="85,22 87,24 91,20" stroke="var(--paper)" stroke-width="1.2" fill="none"/>
-            <circle class="check" cx="119" cy="37" r="6" fill="var(--accent)" opacity="0.9"/>
-            <polyline class="check" points="116,37 118,39 122,35" stroke="var(--paper)" stroke-width="1.2" fill="none"/>
-            <circle class="check" cx="150" cy="52" r="6" fill="var(--accent)" opacity="0.9"/>
-            <polyline class="check" points="147,52 149,54 153,50" stroke="var(--paper)" stroke-width="1.2" fill="none"/>
-          </svg>
-        </div>
-        <span class="svc-label">Sales</span>
-        <h3>Outbound Systems</h3>
-        <p>Your pipeline fills itself. Prospects researched, emails personalized, quality checked before anything sends.</p>
-      </div>
-      <div class="svc-card">
-        <div class="svc-visual anim-scan">
-          <svg viewBox="0 0 200 80" fill="none">
-            <!-- Document: scan line sweeps, checkmark appears -->
-            <rect x="60" y="12" width="34" height="44" rx="3" fill="none" stroke="var(--rule-2)" stroke-width="1.2"/>
-            <path d="M68,12 L68,6 L88,6 L94,12" fill="none" stroke="var(--rule-2)" stroke-width="1"/>
-            <line x1="67" y1="22" x2="87" y2="22" stroke="var(--rule-2)" stroke-width="0.7"/>
-            <line x1="67" y1="28" x2="84" y2="28" stroke="var(--rule-2)" stroke-width="0.7"/>
-            <line x1="67" y1="34" x2="86" y2="34" stroke="var(--rule-2)" stroke-width="0.7"/>
-            <line x1="67" y1="40" x2="80" y2="40" stroke="var(--rule-2)" stroke-width="0.7"/>
-            <line class="scanline" x1="62" y1="20" x2="92" y2="20" stroke="var(--accent)" stroke-width="1.5" opacity="0.8"/>
-            <line x1="100" y1="34" x2="122" y2="38" stroke="var(--rule-2)" stroke-width="0.8" stroke-dasharray="3 2"/>
-            <path d="M120,35 L124,38 L119,40" stroke="var(--rule-2)" stroke-width="0.8" fill="none"/>
-            <circle cx="140" cy="42" r="12" fill="none" stroke="var(--accent)" stroke-width="1.2"/>
-            <polyline class="check" points="134,42 138,46 146,38" stroke="var(--accent)" stroke-width="1.5" fill="none"/>
-            <text x="140" y="62" font-size="6" fill="var(--mute)" text-anchor="middle" font-family="JetBrains Mono">FILED</text>
-          </svg>
-        </div>
-        <span class="svc-label">Documents</span>
-        <h3>Document Processing</h3>
-        <p>Invoices, reports, and filings go from inbox to archive without anyone touching them. Hours of admin work, gone.</p>
-      </div>
-      <div class="svc-card">
-        <div class="svc-visual anim-branch">
-          <svg viewBox="0 0 200 80" fill="none">
-            <!-- AI branching: input splits to 3 routes -->
-            <circle cx="40" cy="40" r="8" fill="none" stroke="var(--rule-2)" stroke-width="1.2"/>
-            <text x="40" y="43" font-size="7" fill="var(--mute)" text-anchor="middle" font-family="JetBrains Mono">IN</text>
-            <line x1="48" y1="33" x2="120" y2="18" stroke="var(--rule-2)" stroke-width="0.8"/>
-            <line x1="48" y1="40" x2="120" y2="40" stroke="var(--rule-2)" stroke-width="0.8"/>
-            <line x1="48" y1="47" x2="120" y2="62" stroke="var(--rule-2)" stroke-width="0.8"/>
-            <circle cx="130" cy="18" r="7" fill="none" stroke="var(--accent)" stroke-width="1" opacity="0.6"/>
-            <circle cx="130" cy="40" r="7" fill="none" stroke="var(--accent)" stroke-width="1" opacity="0.6"/>
-            <circle cx="130" cy="62" r="7" fill="none" stroke="var(--accent)" stroke-width="1" opacity="0.6"/>
-            <circle class="traveler" cx="80" cy="26" r="3" fill="var(--accent)"/>
-            <circle class="traveler" cx="80" cy="40" r="3" fill="var(--accent)"/>
-            <circle class="traveler" cx="80" cy="54" r="3" fill="var(--accent)"/>
-            <text x="155" y="21" font-size="5.5" fill="var(--mute)" font-family="JetBrains Mono">ROUTE A</text>
-            <text x="155" y="43" font-size="5.5" fill="var(--mute)" font-family="JetBrains Mono">ROUTE B</text>
-            <text x="155" y="65" font-size="5.5" fill="var(--mute)" font-family="JetBrains Mono">ROUTE C</text>
-          </svg>
-        </div>
-        <span class="svc-label">Intelligence</span>
-        <h3>AI Decision Layers</h3>
-        <p>AI reads, classifies, and routes your data so your team only handles what needs a human. Less noise, faster decisions.</p>
-      </div>
-      <div class="svc-card">
-        <div class="svc-visual anim-nodes">
-          <svg viewBox="0 0 200 80" fill="none">
-            <!-- Node graph: circles with connecting lines drawing -->
-            <circle cx="50" cy="25" r="8" fill="none" stroke="var(--accent)" stroke-width="1.2"/>
-            <circle cx="100" cy="15" r="8" fill="none" stroke="var(--rule-2)" stroke-width="1.2"/>
-            <circle cx="150" cy="28" r="8" fill="none" stroke="var(--accent)" stroke-width="1.2"/>
-            <circle cx="75" cy="58" r="8" fill="none" stroke="var(--rule-2)" stroke-width="1.2"/>
-            <circle cx="130" cy="60" r="8" fill="none" stroke="var(--accent)" stroke-width="1.2" opacity="0.6"/>
-            <line x1="57" y1="22" x2="93" y2="17" stroke="var(--rule-2)" stroke-width="0.8"/>
-            <line x1="107" y1="18" x2="143" y2="25" stroke="var(--rule-2)" stroke-width="0.8"/>
-            <line x1="54" y1="32" x2="72" y2="52" stroke="var(--rule-2)" stroke-width="0.8"/>
-            <line x1="82" y1="55" x2="123" y2="58" stroke="var(--rule-2)" stroke-width="0.8"/>
-            <circle cx="50" cy="25" r="3" fill="var(--accent)"/>
-            <circle cx="150" cy="28" r="3" fill="var(--accent)"/>
-            <circle cx="130" cy="60" r="2.5" fill="var(--accent)" opacity="0.6"/>
-          </svg>
-        </div>
-        <span class="svc-label">Custom</span>
-        <h3>Custom Workflows</h3>
-        <p>If your team does it repeatedly, we can automate it. Any business process, any tool. Built around how you actually work.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Process -->
-<section id="about" class="section" style="padding-top: 0;">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="mono"><span class="dot"></span>4 / Process</span>
-      <h2>How we work.</h2>
-    </div>
-
-    <div class="steps reveal">
-      <div class="step">
-        <span class="step-tick"></span>
-        <span class="step-num">01</span>
-        <h3>Discovery</h3>
-        <p>30 minutes. You walk me through what's eating your team's time. I tell you what's worth automating and what isn't. No pitch, just diagnosis.</p>
-      </div>
-      <div class="step">
-        <span class="step-tick"></span>
-        <span class="step-num">02</span>
-        <h3>Scope + Price</h3>
-        <p>You get a clear scope and a fixed price before anything starts. No hourly billing, no surprises. You know what you're paying for.</p>
-      </div>
-      <div class="step">
-        <span class="step-tick"></span>
-        <span class="step-num">03</span>
-        <h3>Build + Test</h3>
-        <p>I build the system and test it against your real data. You see progress weekly. You approve before anything goes live.</p>
-      </div>
-      <div class="step">
-        <span class="step-tick"></span>
-        <span class="step-num">04</span>
-        <h3>Ship + Support</h3>
-        <p>System goes live. I monitor it, fix what breaks, and expand as your needs grow. You never touch the backend.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Final CTA -->
-<section class="final reveal">
-  <div class="wrap">
-    <div class="label-row">
-      <span class="mono"><span class="dot"></span>5 / Next Step</span>
-      <span class="mono" style="color: rgba(243,239,231,0.45);">Calendar - 30 min</span>
-    </div>
-    <h2>Ready to stop doing ops by hand?</h2>
-    <p>30-minute call. No pitch deck. Walk me through what's eating your team's time, and I'll tell you if automation makes sense. If it doesn't, I'll say so.</p>
-    <a href="https://calendly.com/mukund-augmentloop/30min" class="btn btn-lg">
-      Book a 30-min call
-      <span class="arrow" aria-hidden="true">
-        <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </span>
-    </a>
-  </div>
-</section>
-
-<!-- Footer -->
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-col">
-        <a href="#" class="logo" style="margin-bottom: 16px;">
-          <span class="logo-mark" aria-hidden="true"></span>
-          AugmentLoop
-        </a>
-        <span style="color: var(--mute); font-size: 14px; max-width: 28ch; display: block;">Production automation for agencies that have outgrown duct tape.</span>
-      </div>
-      <div class="foot-col">
-        <span class="mono">Sitemap</span>
-        <a href="#work">Case Studies</a>
-        <a href="#about">Process</a>
-      </div>
-      <div class="foot-col">
-        <span class="mono">Contact</span>
-        <a href="mailto:mukund@augmentloop.com">mukund@augmentloop.com</a>
-        <a href="#" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-      <div class="foot-col">
-        <span class="mono">Book</span>
-        <a href="https://calendly.com/mukund-augmentloop/30min">30-min discovery call</a>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span class="mono">&#169; 2026 AugmentLoop</span>
-      <span class="mono">Built by hand. Run by machines.</span>
-    </div>
-  </div>
-</footer>
-
-<script>
-  // Frosted nav on scroll
-  const nav = document.getElementById('nav');
-  document.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 8);
-  }, { passive: true });
-
-  // Accordion
-  document.querySelectorAll('.accordion-header').forEach(header => {
-    const item = header.parentElement;
-    const body = header.nextElementSibling;
-
-    // Set initial state for open items
-    if (item.classList.contains('open')) {
-      body.style.maxHeight = body.scrollHeight + 'px';
-    }
-
-    header.addEventListener('click', () => {
-      const isOpen = item.classList.contains('open');
-
-      if (isOpen) {
-        body.style.maxHeight = body.scrollHeight + 'px';
-        requestAnimationFrame(() => {
-          body.style.maxHeight = '0';
+    <script>
+      (function () {
+        var b = document.querySelector('.wt-cover:not(.aud-cover)');
+        if (!b) return;
+        b.hidden = false;
+        b.addEventListener('click', function () {
+          var f = document.createElement('iframe');
+          f.src = b.getAttribute('data-src');
+          f.title = 'What we have built, a 2-minute video';
+          f.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture');
+          f.setAttribute('allowfullscreen', '');
+          f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+          b.replaceWith(f);
+          f.focus();
         });
-        item.classList.remove('open');
-        header.setAttribute('aria-expanded', 'false');
-      } else {
-        item.classList.add('open');
-        body.style.maxHeight = body.scrollHeight + 'px';
-        header.setAttribute('aria-expanded', 'true');
-        body.addEventListener('transitionend', () => {
-          if (item.classList.contains('open')) {
-            body.style.maxHeight = 'none';
-          }
-        }, { once: true });
-      }
-    });
+      })();
+    </script>
+  </section>
 
-    header.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        header.click();
-      }
-    });
-  });
+  <!-- ============================== TOOLS ROW: scrolls itself (reel 23 at 6 s, the hop wave from reel 77). Every tool we
+       have shipped work with, client builds and our own, each its owner's own mark (logos/SOURCES.md; decision 79). strip.js fills the loop -->
+  <section class="wrap strip mq" data-sky="curtain 1" id="tools-row" aria-labelledby="strip-l">
+    <p class="strip-l" id="strip-l">Tools we have built with</p>
+    <div class="mq-view">
+      <ul class="mq-track">
+        <li><i><img src="logos/shopify.svg" alt="" width="22" height="22"></i><span>Shopify</span></li>
+        <li><i><img src="logos/whatsapp.svg" alt="" width="22" height="22"></i><span>WhatsApp</span></li>
+        <li><i><img src="logos/instagram.svg" alt="" width="22" height="22"></i><span>Instagram</span></li>
+        <li><i><img src="logos/google-drive.png" alt="" width="22" height="22"></i><span>Google Drive</span></li>
+        <li><i><img src="logos/google-sheets.png" alt="" width="22" height="22"></i><span>Google Sheets</span></li>
+        <li><i><img src="logos/gmail.png" alt="" width="22" height="22"></i><span>Gmail</span></li>
+        <li><i><img src="logos/telegram.svg" alt="" width="22" height="22"></i><span>Telegram</span></li>
+        <li><i><img src="logos/slack.svg" alt="" width="22" height="22"></i><span>Slack</span></li>
+        <li><i><img src="logos/highlevel.svg" alt="" width="22" height="22"></i><span>HighLevel</span></li>
+        <li><i><img src="logos/notion.svg" alt="" width="22" height="22"></i><span>Notion</span></li>
+        <li><i><img src="logos/airtable.png" alt="" width="22" height="22"></i><span>Airtable</span></li>
+        <li><i><img src="logos/youtube.png" alt="" width="22" height="22"></i><span>YouTube</span></li>
+        <li><i><img class="w" src="logos/metricool.svg" alt="" width="34" height="34"></i><span>Metricool</span></li>
+        <li><i><img src="logos/spur.png" alt="" width="22" height="22"></i><span>Spur</span></li>
+        <li><i><img src="logos/stripe.svg" alt="" width="22" height="22"></i><span>Stripe</span></li>
+        <li><i><img src="logos/calendly.svg" alt="" width="22" height="22"></i><span>Calendly</span></li>
+        <li><i><img src="logos/claude.svg" alt="" width="22" height="22"></i><span>Claude</span></li>
+        <li><i><img src="logos/chatgpt.svg" alt="" width="22" height="22"></i><span>ChatGPT</span></li>
+        <li><i><img class="w" src="logos/n8n.svg" alt="" width="34" height="34"></i><span>n8n</span></li>
+        <li><i><img src="logos/supabase.svg" alt="" width="22" height="22"></i><span>Supabase</span></li>
+        <li><i><img src="logos/vercel.svg" alt="" width="22" height="22"></i><span>Vercel</span></li>
+        <li><i><img src="logos/triggerdev.svg" alt="" width="22" height="22"></i><span>Trigger.dev</span></li>
+        <li><i><img src="logos/remotion.svg" alt="" width="22" height="22"></i><span>Remotion</span></li>
+      </ul>
+    </div>
+  </section>
 
-  // Scroll reveal
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
+  <!-- ============================== OVERVIEW -->
+  <section class="wrap sec over" data-sky="curtain .55" id="businesses" aria-labelledby="over-h">
+    <h2 id="over-h" class="blur-in">Five businesses. <span class="tone">What changed for each.</span></h2>
+    <div class="bento">
+      <a class="cell panel c-a blur-in" href="#ecommerce" data-screen="mini-ec">
+        <p class="out"><span class="v">$4K+</span><span class="c">a month in content savings<br><b>Ji Martial Arts</b></span></p>
+        <h3>Videos made and shoppers answered, without anyone doing it by hand.</h3>
+        <div class="mini chat" aria-hidden="true">
+          <div class="b me" data-step="1">A 15 minute workout for Tuesday</div>
+          <div class="b" data-step="2">Made. Saved to Drive, scheduled for 7:00.</div>
+          <div class="b me" data-step="3">price??</div>
+          <div class="b" data-step="4">Sent you the link in DMs</div>
+          <span class="sample">sample</span>
+        </div>
+        <div class="n"><span>E-commerce: Ji Martial Arts, an Indian fashion brand</span><span class="go" aria-hidden="true">&#8595;</span></div>
+      </a>
+      <a class="cell panel c-b blur-in" href="#real-estate" data-screen="mini-re">
+        <p class="out"><span class="v">~15<small class="u">min</small></span><span class="c">to price a deal, down from about a month<br><b>A Dallas real estate investor</b></span></p>
+        <h3>A priced list of houses every morning, and deals priced in about 15 minutes, not a month.</h3>
+        <div class="mini mono" aria-hidden="true">
+          <div class="mrow" data-step="1"><span>Grand Prairie</span><span>$121,158</span></div>
+          <div class="mrow" data-step="2"><span>Dallas, tax suit</span><span>$99,404</span></div>
+          <div class="mrow" data-step="3"><span>Carrollton, tax suit</span><span>$243,981</span></div>
+          <div class="mrow" data-step="4"><span>Dallas</span><span>$100,250</span></div>
+          <div class="mrow" data-step="5"><span>Dallas, tax suit</span><span>$55,266</span></div>
+        </div>
+        <div class="n"><span>Real estate: a Dallas real estate investor</span><span class="go" aria-hidden="true">&#8595;</span></div>
+      </a>
+      <a class="cell panel c-c blur-in" href="#our-tools" data-screen="mini-tools">
+        <h3>We run our own day on three tools we built.</h3>
+        <div class="ticks" aria-hidden="true">
+          <span class="on" data-on="1"></span><span class="on" data-on="2"></span><span class="on" data-on="3"></span><span class="on" data-on="4"></span><span></span>
+          <em>4 of 5 done today <span class="dim">(sample)</span></em>
+        </div>
+        <div class="n"><span>Our own tools</span><span class="go" aria-hidden="true">&#8595;</span></div>
+      </a>
+      <a class="cell panel c-d blur-in" href="#hackathon" data-screen="mini-hack">
+        <p class="out"><span class="v">3<small>rd</small></span><span class="c">of 200+ teams<br><b>Swans Applied AI Hackathon</b></span></p>
+        <h3>A legal intake that reads police reports, and a case timeline for cents.</h3>
+        <div class="n"><span>Hackathon</span><span class="go" aria-hidden="true">&#8595;</span></div>
+      </a>
+      <a class="cell panel c-e blur-in" href="#ai-agency">
+        <h3>A US AI agency, under NDA</h3>
+        <span class="c-e-sub">Analytics, social, lead capture, portals and checkout for its construction and real estate clients.</span>
+        <span class="go" aria-hidden="true">&#8595;</span>
+      </a>
+    </div>
+  </section>
 
-  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  <!-- ============================== WHAT WE HAVE DELIVERED: one timeline, oldest engagement first (Mukund 19 Oct,
+       planner #81 and #85). Wide: every result on the trunk at once, a spotlight moving card to card (reel 42 run, reel 23
+       lit step). Narrow: the depth carousel (reel 1196). Only Ji Martial Arts is named (Mukund 18 Oct). Every figure and
+       caption is the linked section's own words (checks/glance.mjs). timeline.js adds the motion; without it the list reads
+       as it stands (decisions 77, 78) -->
+  <section class="tl" data-sky="auroraR .3" id="delivered" aria-labelledby="tl-h">
+    <div class="wrap">
+      <h2 id="tl-h" class="tl-h blur-in">Systems that keep running <span class="tone">and get better every turn.</span></h2>
+      <p class="tl-sub mono"><i aria-hidden="true"></i>What we have delivered</p>
+      <div class="tl-stage">
+        <span class="tl-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false"><circle cx="12" cy="16" r="10" fill="none" stroke="#f2f4ee" stroke-width="2"/><circle cx="20" cy="16" r="7.2" fill="none" stroke="#c0652a" stroke-width="2"/></svg></span>
+        <ol class="tl-list" aria-label="What we have delivered, oldest first">
+        <li class="up" style="--i:0" data-i="0"><a class="tc" href="#more"><span class="t-who">A recruiting agency</span><span class="t-v">2 min</span><span class="t-c">per candidate intake, from 45</span></a></li>
+        <li class="dn" style="--i:1" data-i="1"><a class="tc" href="#hackathon"><span class="t-who">Swans Applied AI Hackathon <span class="t-tag" aria-hidden="true">Hackathon</span></span><span class="t-v">3rd</span><span class="t-c">of 200+ teams</span></a></li>
+        <li class="up" style="--i:2" data-i="2"><a class="tc" href="#more"><span class="t-who">A Swiss software company</span><span class="t-v">~25 hours</span><span class="t-c">a month back (estimated)</span></a></li>
+        <li class="dn" style="--i:3" data-i="3"><a class="tc" href="#real-estate"><span class="t-who">A Dallas real estate investor</span><span class="t-v">~15 min</span><span class="t-c">to price a deal, down from about a month</span></a></li>
+        <li class="up" style="--i:4" data-i="4"><a class="tc" href="#ecommerce"><span class="t-who">Ji Martial Arts</span><span class="t-v">$4K+</span><span class="t-c">a month in content savings</span></a></li>
+        <li class="dn" style="--i:5" data-i="5"><a class="tc" href="#ecommerce"><span class="t-who">An Indian fashion brand</span><span class="t-v">Rs 1 lakh+</span><span class="t-c">in orders from WhatsApp messages in one sale</span></a></li>
+        <li class="up" style="--i:6" data-i="6"><a class="tc" href="#more"><span class="t-who">A client in India</span><span class="t-v t-b">WhatsApp AI image stylist</span><span class="t-c">in progress</span></a></li>
+        <li class="dn" style="--i:7" data-i="7"><a class="tc" href="#hackathon"><span class="t-who">Exhibit A <span class="t-tag">Hackathon</span></span><span class="t-v">Cents</span><span class="t-c">a case timeline, against $28 to $150 at market rates</span></a></li>
+        <li class="up" style="--i:8" data-i="8"><a class="tc" href="#ai-agency"><span class="t-who">A US AI agency, under NDA</span><span class="t-c">Analytics and attribution, organic social, lead capture, client portals, funnels and checkout</span></a></li>
+        </ol>
+      </div>
+      <div class="tl-rail" aria-hidden="true"></div>
+      <div class="tl-ctl"><button type="button" data-go="prev" aria-label="Previous result">&#8592;</button><span class="n mono" aria-hidden="true">1 / 9</span><button type="button" data-go="next" aria-label="Next result">&#8594;</button></div>
+    </div>
+  </section>
 
-  // Staggered service card reveal
-  const svcObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const cards = entry.target.querySelectorAll('.svc-card');
-        cards.forEach((card, i) => {
-          setTimeout(() => card.classList.add('visible'), i * 120);
-        });
-        svcObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
+  <!-- ============================== SCENES: each slides over the last -->
+  <div class="scenes">
 
-  document.querySelectorAll('.services-grid').forEach(el => svcObserver.observe(el));
+  <span class="anchor" id="ecommerce" data-sky="auroraL .15"></span>
+  <section class="scene sc-ec" data-scene="ecommerce" aria-labelledby="ec-h">
+    <div class="sc">
+    <div class="wrap in-w">
+      <p class="meta blur-in">E-commerce</p>
+      <div class="hack-head">
+        <h2 id="ec-h" class="blur-in">A martial arts brand gets its videos made for it. A fashion brand answers its shoppers <span class="tone">on its own.</span></h2>
+        <div class="rank blur-in" data-screen="rk-ec"><span class="rk">$4K+</span><span class="rl">a month in content savings <span class="who">Ji Martial Arts</span></span></div>
+      </div>
+      <div class="sb two">
+        <article class="panel card blur-in" data-screen="ji" aria-labelledby="ji-h">
+          <div class="ct"><span>Ji Martial Arts, a martial arts e-commerce brand</span><button class="replay" type="button" aria-label="Play the Ji workout video again">replay</button></div>
+          <h3 id="ji-h" class="mid">Workout videos made and scheduled from one message.</h3>
+          <div class="screen" role="img" aria-label="Sample: a chat asks for a 15 minute workout for Tuesday. The video maker writes the workout, picks the moves, cuts the video, saves it to Drive and schedules it for Tuesday 7:00.">
+            <div class="msg out" data-step="1">A 15 minute workout for Tuesday, kicks and core</div>
+            <div class="flow f-row" data-step="2" data-routes="ask write pick cut save" aria-hidden="true">
+              <span class="fn" data-k="ask" style="--c:1;--r:1">Request<small>in the chat</small></span>
+              <span class="fn" data-k="write" style="--c:2;--r:1">Workout written<small>15 min</small></span>
+              <span class="fn" data-k="pick" style="--c:3;--r:1">Clips picked<small>6 moves</small></span>
+              <span class="fn" data-k="cut" style="--c:4;--r:1">Video made</span>
+              <span class="fn end" data-k="save" style="--c:5;--r:1">Saved, scheduled<small>Drive, Tue 7:00</small></span>
+            </div>
+            <div class="vid" data-step="7"><span class="thumb" aria-hidden="true"><span class="tri"></span><span class="len mono">15:00</span></span><span>Workout video made<br><span class="dim">Saved to Drive, scheduled Tue 7:00</span></span></div>
+            <span class="sample">sample</span>
+          </div>
+          <p class="built">A workout video maker. Ask for a 12, 15 or 40 minute workout in a chat. It makes the video, saves it to Drive and schedules it.</p>
+        </article>
+        <article class="panel card blur-in" data-screen="fashion" aria-labelledby="pt-h">
+          <div class="ct"><span>An Indian fashion brand</span><button class="replay" type="button" aria-label="Play the fashion brand replies again">replay</button></div>
+          <h3 id="pt-h" class="mid">Shoppers who leave a cart or comment on a reel get a reply with the link, on their own.</h3>
+          <p class="out pt-out"><span class="v">Rs 1 lakh+</span><span class="c">in orders from WhatsApp messages in one sale</span></p>
+          <div class="screen wa" role="img" aria-label="Sample: two hours after a shopper leaves a cart, WhatsApp sends her the cart link and she orders. A shopper comments price on a reel and gets the link in her direct messages.">
+            <div class="when" data-step="1">WhatsApp, 2 hours after the cart was left</div>
+            <div class="typing gone" data-step="2" data-hide="3" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="msg out" data-step="3">Hi Riya, your cart is still here. The linen co-ord is back in your size: <u>link to your cart</u></div>
+            <div class="msg in" data-step="4">Ordering now, thank you</div>
+            <div class="when" data-step="5">Instagram, comment on a reel</div>
+            <div class="msg in" data-step="5">price??</div>
+            <div class="msg out" data-step="6">Sent you the link in DMs</div>
+            <span class="sample">sample</span>
+          </div>
+          <div class="flow f-row" data-routes="cart wait wa paid | reel dm paid" aria-hidden="true">
+            <span class="fn" data-k="cart" style="--c:1;--r:1">Cart left</span>
+            <span class="fn" data-k="wait" style="--c:2;--r:1">2 hours<small>no order</small></span>
+            <span class="fn" data-k="wa" style="--c:3;--r:1">WhatsApp<small>cart link sent</small></span>
+            <span class="fn" data-k="reel" style="--c:1;--r:2">Reel comment<small>"price??"</small></span>
+            <span class="fn" data-k="dm" style="--c:3;--r:2">Instagram DM<small>link sent</small></span>
+            <span class="fn end" data-k="paid" style="--c:4;--r:1;--rs:2">Paid order</span>
+          </div>
+          <p class="built">A consultancy for the brand: ads, Shopify and the backend work, plus the automatic WhatsApp and Instagram replies.</p>
+        </article>
+      </div>
+    </div>
+    <div class="veil" aria-hidden="true"></div>
+    </div>
+  </section>
 
-  // Stat counter animation
-  const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.querySelectorAll('[data-count]').forEach(el => {
-          const target = parseFloat(el.dataset.count);
-          const isDecimal = target % 1 !== 0;
-          const duration = 1200;
-          const start = performance.now();
+  <span class="anchor" id="real-estate" data-sky="auroraL .15"></span>
+  <section class="scene sc-re" data-scene="real-estate" aria-labelledby="re-h">
+    <div class="sc">
+    <div class="wrap in-w">
+      <p class="meta blur-in">Real estate</p>
+      <div class="hack-head">
+        <h2 id="re-h" class="blur-in">Houses behind on taxes arrive already priced, and a deal gets its offer <span class="tone">in about 15 minutes.</span></h2>
+        <div class="rank blur-in"><span class="rk">~15<small class="u">min</small></span><span class="rl">to price a deal, down from about a month <span class="who">A Dallas real estate investor</span></span></div>
+      </div>
+      <div class="sb">
+        <article class="panel card blur-in" data-screen="list" aria-labelledby="list-h">
+          <div class="ct"><span>Today's list, most behind on taxes first</span><button class="replay" type="button" aria-label="Play today's list again">replay</button></div>
+          <h3 id="list-h" class="mid">A priced list of houses behind on taxes, every morning, with nobody reading county sites.</h3>
+          <div class="tbl" role="img" aria-label="Today's list from the 6 October run: five houses behind on property taxes, each with years behind, amount owed, fixed-up value and the most to pay. The third house, in Grand Prairie, is highlighted.">
+            <div class="tr th mono"><span>House</span><span class="r hide">Behind</span><span class="r">Owed</span><span class="r hide">Fixed-up value</span><span class="r">Most to pay</span></div>
+            <div class="tr" data-step="1"><span><i class="st" style="--w:62%"></i>Grand Prairie</span><span class="r hide mono">10 yrs</span><span class="r mono">$35,484</span><span class="r hide mono">$254,750</span><span class="r m mono">$104,936</span></div>
+            <div class="tr" data-step="2"><span><i class="st" style="--w:48%"></i>Dallas<em class="suit">tax suit</em></span><span class="r hide mono">7 yrs</span><span class="r mono">$30,573</span><span class="r hide mono">$212,500</span><span class="r m mono">$99,404</span></div>
+            <div class="tr f on" data-step="3" data-on="6"><span><i class="st" style="--w:70%"></i>Grand Prairie</span><span class="r hide mono">3 yrs</span><span class="r mono">$30,236</span><span class="r hide mono">$280,139</span><span class="r m mono">$121,158</span></div>
+            <div class="tr" data-step="4"><span><i class="st" style="--w:55%"></i>Dallas</span><span class="r hide mono">5 yrs</span><span class="r mono">$29,002</span><span class="r hide mono">$202,750</span><span class="r m mono">$100,250</span></div>
+            <div class="tr" data-step="5"><span><i class="st" style="--w:44%"></i>Dallas<em class="suit">tax suit</em></span><span class="r hide mono">5 yrs</span><span class="r mono">$21,425</span><span class="r hide mono">$163,750</span><span class="r m mono">$55,266</span></div>
+          </div>
+          <p class="built"><b>Our own product, made for house buyers.</b> It reads the county tax roll every day, finds recent sales nearby and works out the most to pay for each house. <span class="dim">From the 6 Oct run, streets hidden.</span></p>
+        </article>
+        <div class="col">
+          <article class="panel card blur-in" data-screen="house" aria-labelledby="house-h">
+            <div class="ct"><span id="house-h">The third house, opened: Grand Prairie, TX</span><button class="replay" type="button" aria-label="Play the third house again">replay</button></div>
+            <div class="figs">
+              <div class="fig" data-step="1"><div class="l">Behind on taxes</div><div class="v mono">$30,236</div><div class="h">owed to the county</div></div>
+              <div class="fig" data-step="2"><div class="l">Fixed-up value</div><div class="v mono">$280,139</div><div class="h">from 4 recent sales</div></div>
+              <div class="fig on" data-step="3" data-on="4"><div class="l">Most you should pay</div><div class="v mono">$121,158</div><div class="h">after repairs and fee</div></div>
+              <div class="fig" data-step="4"><div class="l">Room after taxes</div><div class="v mono">$90,922</div><div class="h">most to pay, minus owed</div></div>
+            </div>
+            <p class="maths mono" data-step="3">$280,139 x 0.7, minus $66,990 repairs, minus $7,949 fee = <b>$121,158</b></p>
+          </article>
+          <article class="panel card blur-in" data-screen="uw" aria-labelledby="uw-h">
+            <div class="ct"><span>A Dallas real estate investor</span><button class="replay" type="button" aria-label="Play the underwriting again">replay</button></div>
+            <h3 id="uw-h" class="big">From about a month <span class="tone">to about 15 minutes.</span></h3>
+            <div class="screen" role="img" aria-label="Sample deal: the deal moves to Underwrite, the engine checks three recent sales nearby, uses two and drops one that is too different, writes back a most-to-offer of 184,000 dollars and moves the deal to Underwritten.">
+              <div class="flow f-row" data-routes="move comps offer back" aria-hidden="true">
+                <span class="fn" data-k="move" style="--c:1;--r:1">Moved to Underwrite<small>in his CRM</small></span>
+                <span class="fn" data-k="comps" style="--c:2;--r:1">Recent sales nearby</span>
+                <span class="fn" data-k="offer" style="--c:3;--r:1">Most to offer</span>
+                <span class="fn end" data-k="back" style="--c:4;--r:1">Written back<small>Underwritten</small></span>
+              </div>
+              <div class="comp mono" data-step="3"><span>8 Sample Ave</span><span>$212,000</span><span class="k">used</span></div>
+              <div class="comp mono" data-step="4"><span>15 Sample Street</span><span>$198,500</span><span class="k">used</span></div>
+              <div class="comp mono x" data-step="5"><span>3 Sample Court</span><span>$301,000</span><span class="k">too different</span></div>
+              <div class="offer" data-step="6"><span>Most to offer, written back</span><span class="v mono">$184,000</span></div>
+              <span class="sample">sample deal</span>
+            </div>
+            <p class="built">When a deal moves to Underwrite in his CRM, the engine picks recent sales nearby, works out the most to offer and writes the answer back.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+    <div class="veil" aria-hidden="true"></div>
+    </div>
+  </section>
 
-          const animate = (now) => {
-            const elapsed = now - start;
-            const progress = Math.min(elapsed / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            const current = target * eased;
+  <span class="anchor" id="hackathon" data-sky="auroraR .1"></span>
+  <section class="scene sc-hack" data-scene="hackathon" aria-labelledby="hack-h">
+    <div class="sc">
+    <div class="wrap in-w">
+      <p class="meta blur-in">Hackathon</p>
+      <div class="hack-head">
+        <h2 id="hack-h" class="blur-in">3rd of 200+ teams at the Swans Applied AI Hackathon, and a second build <span class="tone">for its next edition.</span></h2>
+        <div class="rank blur-in" aria-hidden="true"><span class="rk">3<sup>rd</sup></span><span class="rl">of 200+ teams <span class="who">Swans Applied AI Hackathon</span></span></div>
+      </div>
+      <div class="sb two">
+        <article class="panel card blur-in" data-screen="intake" aria-labelledby="intake-h">
+          <div class="ct"><span>March 2026: a personal injury law firm, as set in the challenge</span><button class="replay" type="button" aria-label="Play the legal intake again">replay</button></div>
+          <h3 id="intake-h" class="mid">About 90% less data entry (estimated).</h3>
+          <div class="hub" role="img" aria-label="Sample: a police report goes into the AI, which reads out the client, date, place and insurer. A paralegal checks them, then the case is created and the retainer is emailed.">
+            <div class="doc" data-step="1"><span class="mono">police_report.pdf</span><i></i><i></i><i></i><i style="width:60%"></i></div>
+            <span class="core on" data-on="2" aria-hidden="true"></span>
+            <div class="fields mono">
+              <div data-step="3"><span>Client</span><b>J. Sample</b></div>
+              <div data-step="3"><span>Date</span><b>4 Mar 2026</b></div>
+              <div data-step="4"><span>Place</span><b>Sample Rd and 5th</b></div>
+              <div data-step="4"><span>Insurer</span><b>Sample Mutual</b></div>
+            </div>
+            <div class="flow f-row outs" data-step="5" data-routes="check case mail" aria-hidden="true">
+              <span class="fn" data-k="check" style="--c:1;--r:1">Paralegal checks</span>
+              <span class="fn" data-k="case" style="--c:2;--r:1">Case created</span>
+              <span class="fn end" data-k="mail" style="--c:3;--r:1">Retainer emailed</span>
+            </div>
+            <span class="sample">sample</span>
+          </div>
+          <p class="built">Upload a police report and the AI reads out the details. A paralegal checks them, then the case is created and the retainer is emailed.</p>
+        </article>
+        <article class="panel card blur-in" data-screen="exhibit" aria-labelledby="ex-h">
+          <div class="ct"><span>July 2026: Exhibit A, for case chronologies</span><button class="replay" type="button" aria-label="Play Exhibit A again">replay</button></div>
+          <h3 id="ex-h" class="mid">A case timeline for cents, against $28 to $150 at market rates.</h3>
+          <div class="gantt" role="img" aria-label="Sample: a patient's treatment visits drawn as bars on one timeline, from emergency room to physical therapy. A long gap between the first scan and physical therapy is outlined.">
+            <div class="g-axis"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span></div>
+            <div class="g-row" data-step="1"><span>Emergency room</span><span class="g-track"><i style="--x:2%;--w:4%"></i></span></div>
+            <div class="g-row" data-step="2"><span>Family doctor</span><span class="g-track"><i style="--x:6%;--w:9%"></i></span></div>
+            <div class="g-row" data-step="3"><span>Scan</span><span class="g-track"><i style="--x:16%;--w:3%"></i></span></div>
+            <div class="g-row" data-step="4"><span>Physical therapy</span><span class="g-track"><i style="--x:62%;--w:34%"></i></span></div>
+            <div class="g-gap" data-step="5" style="--x:19%;--w:43%"><span>62-day gap in treatment</span></div>
+            <span class="sample">sample</span>
+          </div>
+          <p class="built">It reads a case's treatment records into one timeline and draws the gaps in treatment that the other side will attack.</p>
+        </article>
+      </div>
+    </div>
+    <div class="veil" aria-hidden="true"></div>
+    </div>
+  </section>
 
-            if (isDecimal) {
-              el.textContent = current.toFixed(1);
-            } else {
-              el.textContent = Math.round(current);
-            }
+  <span class="anchor" id="ai-agency" data-sky="wavesHigh .3"></span>
+  <section class="scene sc-agency" data-scene="ai-agency" aria-labelledby="ag-h">
+    <div class="sc">
+    <div class="wrap in-w agency">
+      <p class="meta blur-in">AI agency, under NDA</p>
+      <h2 id="ag-h" class="blur-in">We build for an established US AI agency serving construction and real estate firms.</h2>
+      <div class="pillars">
+        <ul class="hub-list" aria-label="What we build for them"><li>Analytics and attribution</li><li>Organic social</li><li>Lead capture</li><li>Client portals</li><li>Funnels and checkout</li></ul>
+        <div class="flow f-hub blur-in" data-routes="core p1 | core p3 | core p5 | core p2 | core p4" aria-hidden="true">
+          <span class="fn core-n" data-k="core" style="--c:2;--r:1;--rs:2"></span>
+          <span class="fn" data-k="p1" style="--c:1;--r:1">Analytics and attribution</span>
+          <span class="fn" data-k="p2" style="--c:1;--r:2">Organic social</span>
+          <span class="fn" data-k="p3" style="--c:3;--r:1">Lead capture</span>
+          <span class="fn" data-k="p4" style="--c:3;--r:2">Client portals</span>
+          <span class="fn" data-k="p5" style="--c:2;--r:3">Funnels and checkout</span>
+        </div>
+      </div>
+    </div>
+    <div class="veil" aria-hidden="true"></div>
+    </div>
+  </section>
 
-            if (progress < 1) requestAnimationFrame(animate);
-          };
-          requestAnimationFrame(animate);
-        });
-        counterObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.3 });
+  <span class="anchor" id="our-tools" data-sky="auroraR .2"></span>
+  <section class="scene sc-tools" data-scene="our-tools" aria-labelledby="tools-h">
+    <div class="sc">
+    <div class="wrap in-w">
+      <p class="meta blur-in">Our own tools</p>
+      <h2 id="tools-h" class="blur-in">We run AugmentLoop on six tools <span class="tone">we built ourselves.</span></h2>
+      <div class="tools" data-tools>
+        <div class="tabs" data-tabs role="tablist" aria-label="Our own tools">
+          <button class="tab" role="tab" id="tt-0" type="button" aria-controls="tp-0" aria-selected="true">Pipeline Viewer</button>
+          <button class="tab" role="tab" id="tt-1" type="button" aria-controls="tp-1" aria-selected="false" tabindex="-1">Planner</button>
+          <button class="tab" role="tab" id="tt-2" type="button" aria-controls="tp-2" aria-selected="false" tabindex="-1">Phone agent</button>
+          <button class="tab" role="tab" id="tt-3" type="button" aria-controls="tp-3" aria-selected="false" tabindex="-1">Reel library</button>
+          <button class="tab" role="tab" id="tt-4" type="button" aria-controls="tp-4" aria-selected="false" tabindex="-1">Mission Control</button>
+          <button class="tab" role="tab" id="tt-5" type="button" aria-controls="tp-5" aria-selected="false" tabindex="-1">Hackathon Radar</button>
+        </div>
 
-  document.querySelectorAll('.stats').forEach(el => counterObserver.observe(el));
+        <div class="tpane on" role="tabpanel" id="tp-0" aria-labelledby="tt-0">
+          <div class="twin zw"><div class="wbar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <button class="zbtn" type="button" data-zoom aria-haspopup="dialog" aria-label="Open the Pipeline Viewer picture full screen, to zoom in">
+              <picture><source media="(max-width:700px)" srcset="tools/m-pipeline.webp" width="2400" height="1361"><img src="tools/pipeline-viewer-underwriting.webp" width="1600" height="1000" alt="Pipeline Viewer showing our underwriting engine as a diagram of connected steps, with the list of other systems down the left." loading="lazy" decoding="async"></picture>
+              <span class="zhint" aria-hidden="true">Tap to zoom</span>
+            </button>
+          </div>
+          <dialog class="zdlg" data-zdlg aria-label="Pipeline Viewer picture, zoomable">
+            <div class="zbar"><span>Pinch to zoom, drag to move</span><button class="zx" type="button" data-zclose>Close</button></div>
+            <div class="zbox" tabindex="0" role="region" aria-label="The Pipeline Viewer picture, scrolls in both directions"><img src="tools/pipeline-viewer-underwriting.webp" loading="lazy" decoding="async" alt="Pipeline Viewer showing our underwriting engine as a diagram of connected steps, with the list of other systems down the left."></div>
+          </dialog>
+          <p class="tcap"><b>Pipeline Viewer</b><span>Every automation we run, drawn as a diagram you can click through. A real screen with the names taken out.</span></p>
+        </div>
 
-  // 3D tilt on service cards
-  const tiltCards = document.querySelectorAll('.svc-card');
-  const maxTilt = 4;
+        <div class="tpane" role="tabpanel" id="tp-1" aria-labelledby="tt-1">
+          <div class="twin"><div class="wbar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="pan" tabindex="0" role="region" aria-label="The planner screen, scrolls sideways on a tablet"><picture><source media="(max-width:700px)" srcset="tools/m-planner.webp"><img src="tools/planner-today-light.webp" width="1440" height="900" alt="The planner's Today screen: the day's tasks, habits and what needs attention, in a light layout." loading="lazy" decoding="async"></picture></div>
+          </div>
+          <p class="tcap"><b>The planner</b><span>Our whole day on one screen: tasks, habits and what needs us. Shown with sample data.</span></p>
+        </div>
 
-  tiltCards.forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(600px) rotateY(${x * maxTilt}deg) rotateX(${-y * maxTilt}deg) translateY(-2px)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
-  });
+        <div class="tpane" role="tabpanel" id="tp-2" aria-labelledby="tt-2">
+          <div class="tg" role="img" aria-label="Sample Telegram chat with the phone agent. A voice note about the pricing cards is saved. The next morning the agent links the note to a saved reel and the owner replies keep it on the planner board. The agent answers Added reel 318 to the planner board.">
+            <div class="tg-h" aria-hidden="true"><span class="tg-back">&#8249;</span><span class="tg-av">AL</span><span class="tg-n"><b>Phone agent</b><small>bot</small></span><span class="tg-s">sample</span></div>
+            <div class="tg-b" aria-hidden="true">
+              <div class="tg-day">Tuesday</div>
+              <div class="tg-m out vn"><span class="tg-play"></span><span class="tg-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="tg-d">0:07</span><span class="tg-t">18:12 &#10003;&#10003;</span></div>
+              <div class="tg-m in">Saved 1 voice note (0:07). You want the pricing cards to rise one after another.<span class="tg-t">18:12</span></div>
+              <div class="tg-day">Wednesday</div>
+              <div class="tg-m in med"><span class="tg-vid"><span class="tg-vp"></span><span class="tg-vd">0:07</span></span>You noted "try a staggered reveal on the pricing cards" yesterday. Reel 318 by sample.creator does the same thing: Stagger the cards so each one rises a beat after the last.<br><span class="tg-lk">example.com/sample-reel</span><br><br>Reply "keep it on the &lt;name&gt; board" to file it.<span class="tg-t">09:05</span></div>
+              <div class="tg-m out">keep it on the planner board<span class="tg-t">09:11 &#10003;&#10003;</span></div>
+              <div class="tg-m in">Added reel 318 to the planner board<span class="tg-t">09:11</span></div>
+            </div>
+            <div class="tg-i" aria-hidden="true"><span>Message</span><span class="tg-mic"></span></div>
+          </div>
+          <p class="tcap"><b>The phone agent</b><span>Message it on Telegram and it saves the note. Each morning it links one old note to a reel we already saved. Sample chat, invented task.</span></p>
+        </div>
 
-  // Cursor spotlight on interactive sections
-  const spotlightSections = document.querySelectorAll('.why-grid, .services-grid, .steps');
-  spotlightSections.forEach(section => {
-    section.style.position = 'relative';
-    const glow = document.createElement('div');
-    glow.style.cssText = 'position:absolute;width:280px;height:280px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;transition:opacity 300ms ease;background:radial-gradient(circle,rgba(192,101,42,0.08) 0%,transparent 70%)';
-    section.appendChild(glow);
+        <div class="tpane" role="tabpanel" id="tp-3" aria-labelledby="tt-3">
+          <div class="twin"><div class="wbar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="pan" tabindex="0" role="region" aria-label="The reel library canvas, scrolls sideways on a tablet"><picture><source media="(max-width:700px)" srcset="tools/m-reels.webp"><img src="tools/reel-canvas-dark.webp" width="1440" height="900" alt="The reel library: saved reels as small cards grouped into topic clusters on one canvas." loading="lazy" decoding="async"></picture></div>
+          </div>
+          <p class="tcap"><b>The reel library</b><span>More than 1,250 saved reels on one canvas, sorted by topic. Each one gets a one-line takeaway we can ask for by number.</span></p>
+          <div class="lin">
+            <p class="lin-h">Where the timeline above came from</p>
+            <div class="lin-g">
+              <div class="lin-c">
+                <div class="rcard"><span class="mono">Reel 42</span><b>The active step lights, then ticks, and the wire draws on to the next one.</b></div>
+                <div class="rcard"><span class="mono">Reel 1196</span><b>A depth carousel: the centre card full size, side cards smaller and tilted back, all stepping together.</b></div>
+              </div>
+              <span class="lin-a" aria-hidden="true">&rarr;</span>
+              <figure class="lin-p"><img src="tools/timeline-after.webp" width="1160" height="360" alt="This site's own timeline: a line of results with the first three lit and a signal running along it to the next." loading="lazy" decoding="async"><figcaption>This site's timeline.</figcaption></figure>
+            </div>
+            <p class="lin-s">We pulled both reels out of the library by number. Reel 42 became the lit step and the line that draws to the next result. Reel 1196 became the carousel the timeline turns into on a small screen.</p>
+          </div>
+        </div>
 
-    section.addEventListener('mousemove', e => {
-      const rect = section.getBoundingClientRect();
-      glow.style.left = (e.clientX - rect.left - 140) + 'px';
-      glow.style.top = (e.clientY - rect.top - 140) + 'px';
-      glow.style.opacity = '1';
-    });
-    section.addEventListener('mouseleave', () => {
-      glow.style.opacity = '0';
-    });
-  });
-</script>
+        <div class="tpane" role="tabpanel" id="tp-4" aria-labelledby="tt-4">
+          <div class="twin"><div class="wbar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="pan" tabindex="0" role="region" aria-label="Mission Control, scrolls sideways on a tablet"><picture><source media="(max-width:700px)" srcset="tools/m-mission.webp"><img src="tools/mission-control.webp" width="1440" height="900" alt="Claude Code Mission Control: bar charts of spend per day, in blue and orange, with a legend of who spent it." loading="lazy" decoding="async"></picture></div>
+          </div>
+          <p class="tcap"><b>Claude Code Mission Control</b><span>A meter for what our AI coding costs, per day, per person and per model.</span></p>
+        </div>
 
+        <div class="tpane" role="tabpanel" id="tp-5" aria-labelledby="tt-5">
+          <div class="twin"><div class="wbar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="pan" tabindex="0" role="region" aria-label="The Hackathon Radar board, scrolls sideways on a tablet"><picture><source media="(max-width:700px)" srcset="tools/m-radar.webp"><img src="tools/radar-board.webp" width="1440" height="900" alt="The Hackathon Radar board: a daily list of hackathons, each with prize, deadline and a fit score." loading="lazy" decoding="async"></picture></div>
+          </div>
+          <p class="tcap"><b>Hackathon Radar</b><span>A daily sweep of hackathons, scored for how well they fit us. This is the board as published.</span></p>
+        </div>
+      </div>
+      <div class="lx" data-lx>
+        <p class="lx-h">The lead engine, in its own light look</p>
+        <div class="twin lxw"><div class="wbar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <video muted loop playsinline controls preload="none" poster="tools/lead-list.webp" width="1440" height="900" aria-label="Sample walkthrough, 28 seconds, no sound: the ranked list of leads, the map, the radar and a deal card, on invented Dallas data."><source src="tools/lead-engine.mp4" type="video/mp4"></video>
+        </div>
+        <p class="tcap"><span>The lead engine's own dashboard, as built: the ranked list, the map, the radar and a deal card. Invented Dallas data, owner names hidden. Map tiles &copy; OpenStreetMap contributors.</span></p>
+        <div class="lx-s" data-strip>
+          <figure class="lx-ph"><picture><source media="(max-width:700px)" srcset="tools/m-lead-list.webp"><img src="tools/lead-list.webp" width="1440" height="900" alt="The lead engine's ranked list: each lead with its score, back taxes and an offer range, owner names hidden." loading="lazy" decoding="async"></picture><figcaption>The list</figcaption></figure>
+          <figure><picture><source media="(max-width:700px)" srcset="tools/m-lead-map.webp"><img src="tools/lead-map.webp" width="1440" height="900" alt="The lead engine's map: a ranked list beside a map of Dallas with a pin for each lead." loading="lazy" decoding="async"></picture><figcaption>The map</figcaption></figure>
+          <figure><picture><source media="(max-width:700px)" srcset="tools/m-lead-radar.webp"><img src="tools/lead-radar.webp" width="1440" height="900" alt="The lead engine's radar: coloured bands over Dallas showing where the most unpaid tax sits, with the top leads listed beside it." loading="lazy" decoding="async"></picture><figcaption>The radar</figcaption></figure>
+          <figure><picture><source media="(max-width:700px)" srcset="tools/m-lead-deal.webp"><img src="tools/lead-deal.webp" width="1440" height="900" alt="A deal card: one lead's price, what it owes and what to offer." loading="lazy" decoding="async"></picture><figcaption>A deal card</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="veil" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  </div><!-- /scenes -->
+
+  <!-- ============================== ALSO MADE (reel 23 numbers section) -->
+  <section class="more-s" data-sky="waves 1" id="more" aria-labelledby="more-h">
+    <div class="wrap sec more">
+    <h2 id="more-h" class="blur-in">More we have built.</h2>
+    <div class="nums">
+      <article class="num blur-in" data-screen="recruiting">
+        <p class="lbl">A recruiting agency</p>
+        <p class="nv" data-step="1"><span class="mono">2</span><small>min per candidate intake, from 45</small></p>
+        <div class="decay" data-step="1" aria-hidden="true"><i style="--h:100%"></i><i style="--h:86%"></i><i style="--h:71%"></i><i style="--h:57%"></i><i style="--h:42%"></i><i style="--h:30%"></i><i style="--h:18%"></i><i style="--h:9%"></i><i style="--h:5%"></i></div>
+        <h3>Candidate intake went from 45 minutes to 2. About 15 hours a week back for the team.</h3>
+        <p class="built">Forms feed straight into the recruiting CRM, with no duplicates and nothing dropped.</p>
+      </article>
+      <article class="num blur-in" data-screen="swiss">
+        <p class="lbl">A Swiss software company</p>
+        <p class="nv"><span class="mono">~25</span><small>hours a month back (estimated)</small></p>
+        <div class="flow-line" aria-hidden="true"><span>ERP</span><i></i><span>Archive</span></div>
+        <h3>Invoices filed without anyone touching them.</h3>
+        <p class="built">Invoices move from the ERP into the document archive, filed and indexed.</p>
+      </article>
+      <article class="num num-wip blur-in">
+        <p class="lbl">A client in India</p>
+        <p class="nv"><span class="wip">In progress</span></p>
+        <h3>A WhatsApp AI image stylist.</h3>
+      </article>
+    </div>
+    </div>
+  </section>
+
+  <!-- ============================== CLOSE (reel 23 at 17 s) -->
+  <section class="close" data-sky="wavesHigh 1" id="book" aria-labelledby="book-h">
+    <div class="wrap">
+      <div class="book blur-in">
+        <h2 id="book-h">Ready to stop doing ops <em class="s">by hand?</em></h2>
+        <p>No pitch deck. Walk me through what's eating your team's time, and I'll tell you if automation makes sense. If it doesn't, I'll say so.</p>
+        <a class="btn btn-ink btn-lg" href="https://calendly.com/mukund-augmentloop/30min">Book a call</a>
+        <p class="book-len">A 30-minute call.</p>
+      </div>
+      <footer class="foot">
+        <div class="f-brand"><div class="logo"><svg class="logo-mark" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="16" r="7.2" fill="none" stroke="#c0652a" stroke-width="2"/></svg><span translate="no">AugmentLoop</span></div><p>The AI team inside your business. We run the work that moves your numbers.</p></div>
+        <div class="f-col"><p>The builds</p><a href="#ecommerce">E-commerce</a><a href="#real-estate">Real estate</a><a href="#hackathon">Hackathon</a><a href="#ai-agency">AI agency</a><a href="#our-tools">Our own tools</a></div>
+        <div class="f-col"><p>Contact</p><a href="mailto:mukund@augmentloop.com">mukund@augmentloop.com</a><a href="https://calendly.com/mukund-augmentloop/30min">Book a call</a></div>
+        <div class="f-base">
+          <p class="f-copy">&copy; 2026 AugmentLoop</p>
+          <p class="f-legal">Product names and logos belong to their owners. Use does not imply endorsement.</p>
+          <button class="motion-t" type="button" data-motion-t aria-pressed="false" hidden>Pause motion</button>
+        </div>
+      </footer>
+    </div>
+  </section>
+</main>
+<script src="sky.js"></script>
+<script src="flow.js"></script>
+<script src="site.js"></script>
+<script src="strip.js"></script>
+<script src="timeline.js"></script>
 </body>
 </html>
